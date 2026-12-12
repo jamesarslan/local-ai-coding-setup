@@ -1,0 +1,3 @@
+# Additional deployment check
+
+The initial SGLang comparison used regular decoding, whereas DUNNO used DFlash2. To check whether speculative decoding changes the practical recommendation, try the [SGLang RTX 5090 DSpark recipe](https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Mini). Use the same cached image, original unmodified checkpoint, six Pi tasks, 32K context, seed 113, medium, temperature 1 and top-p 1. Enable the eight-token DSpark draft, including the recommended 5090 environment options and four-request ceiling. Issue only one Pi request at a time. This is a separate exploratory check requested after observing the main numbers. Keep the primary results and all method differences visible.

@@ -1,0 +1,5 @@
+# Daily coding profile
+
+The six-task SGLang DSpark test finished faster than the regular SGLang profile. To check for speed and reliability on a larger sample, repeat the 20-repository Pi evaluation with the same Harness Hub checkpoint used by Smartest AI. Run medium effort, temperature 1, top-p 1 and fixed seed per request for seeds 113, 227 and 349. Use the same task order, grade and time limits. SGLang uses the tested 32K DSpark profile. Compare with the corresponding Harness Hub DUNNO Minimal 1.0.0 runs at the same three seeds. Keep model errors, timeouts and test failures. Do not retry failed model tasks. Compare time across all 60 attempts and separately only where both completed cleanly.
+
+The runs are separated in time. Weight identity is held fixed but context limits, sampler behavior and speculative decoders differ. This is exploratory. For the one daily shortcut give priority to clean solves, then the ability to handle long sessions, reliable OMP, Pi, tool and vision compatibility, and speed. Avoid replacing a known working setup based on a single short run.

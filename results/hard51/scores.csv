@@ -1,0 +1,20 @@
+source,model,agent,effort,percent,plus_minus_as_displayed,quote_chart,results,api_listing
+Scale HARD,Claude Opus 5,Claude Code,xhigh,98.00,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Claude Fable 5.1,Claude Code,high,92.20,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Gemini 4 Argon,mini-swe-agent,high,92.16,,1,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,https://openrouter.ai/google/gemini-4-argon
+Scale HARD,GPT 6 Astra,Codex,high,90.20,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Muse Wonder 1.0,mini-swe-agent,xhigh,90.20,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Claude Sonnet 5,Claude Code,xhigh,88.20,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Kimi K3,mini-swe-agent,max,88.20,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,GPT 5.6 Terra,Codex,xhigh,86.30,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Inkling 2 Small,mini-swe-agent,xhigh,86.27,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,MiniMax M3.1 Flash,mini-swe-agent,xhigh,84.31,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,GLM 5.3,mini-swe-agent,max,84.30,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,GPT 5.6 Sol,Codex,xhigh,82.40,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Muse Spark Open,mini-swe-agent,xhigh,82.35,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Claude Sonnet 5.5,mini-swe-agent,xhigh,70.59,,1,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,https://openrouter.ai/anthropic/claude-sonnet-5.5
+Local RTX 5090,Inkling-2-Mini,mini-swe-agent,medium,66.67,,1,evidence/tasks.csv,
+Scale HARD,Gemini 3.8 Flash,mini-swe-agent,high,58.80,,1,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,https://openrouter.ai/google/gemini-3.8-flash
+Scale HARD,Inkling,mini-swe-agent,xhigh,56.90,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,
+Scale HARD,Claude Haiku 5.5,mini-swe-agent,high,52.94,13.01,1,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,https://openrouter.ai/anthropic/claude-haiku-5.5
+Scale HARD,Claude Haiku 4.5,Claude Code,xhigh,25.50,,0,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard,

@@ -1,0 +1,52 @@
+# Use only for local sessions. Keep optional online services out of this overlay.
+# --offline restricts model routing. OMP 19.4.9 still refreshes uncached
+# catalogs in the background. Skip the built-in discovery providers here,
+# including the shared catalog and any providers with stored credentials.
+disabledProviders: [
+  abliteration, aiand, aimlapi, alibaba-coding-plan, alibaba-token-plan, amazon-bedrock,
+  anthropic, arkanecloud, azure, baseten, bedrock-mantle, bifrost, cerebras,
+  charm-hyper, chutes, cline-pass, cloudflare-ai-gateway, cloudflare-workers-ai,
+  commandcode, coralbricks, coreweave, cursor, deepinfra, deepseek, devin,
+  factory-droid, firepass, fireworks, github-copilot, gitlab-duo-agent, gmi-cloud,
+  google, google-antigravity, google-vertex, groq, helmcode, huggingface, inception,
+  kilo, kimi-code, kimi-code-global, kiro, liquid, litellm, llama.cpp, lm-studio, local,
+  meta, minimax, minimax-cn, minimax-code, minimax-code-cn, mistral, modal, modular,
+  moonshot, muse-code, nace, nanogpt, novita, nvidia, ollama, ollama-cloud, openai,
+  openai-codex, opencode-go, opencode-zen, openrouter, otari, qianfan, qwen-portal,
+  refuseless, sakana, sambanova, scaleway, siliconflow, siliconflow-cn,
+  singularityapi-dev, singularityapi-tech, stepfun, synthetic, together, typesafe,
+  umans, venice, vercel-ai-gateway, verda, vllm, wafer-serverless, web, xai, xai-oauth,
+  xiaomi, xiaomi-token-plan-ams, xiaomi-token-plan-cn, xiaomi-token-plan-sgp, yolo-auto,
+  zai, zenmux, zhipu-coding-plan
+]
+tools:
+  commands: false
+# OMP hides Playwright MCP when the competing eval browser prelude is active.
+# Keep JS and Python evaluation, and expose the installed MCP tools directly.
+browser:
+  enabled: false
+eval:
+  autoProvision: false
+mcp:
+  startupTimeoutMs: 5000
+  shared: false
+  enableProjectConfig: false
+models:
+  offline: true
+  noJudge: true
+  noSpotlight: true
+retry:
+  modelFallback: false
+  usageAwareFallback: false
+  maxRetries: 1
+startup:
+  checkUpdate: false
+marketplace:
+  autoUpdate: "off"
+providers:
+  webKeyless: false
+  openaiExternalWebAccess: false
+web_search:
+  enabled: false
+telemetry:
+  otlpExportEnabled: false
