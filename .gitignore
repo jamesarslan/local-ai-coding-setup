@@ -1,0 +1,34 @@
+# Local environments and private client state
+.env
+.env.*
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pi/
+.omp/
+api-key
+*.pem
+credentials.*
+auth.json
+.DS_Store
+.vscode/
+.idea/
+
+# Weights, logs and benchmark workspaces
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.log
+*.jsonl
+*.patch
+*.diff
+*.zip
+*.bundle
+/models/
+/outputs/
+/hard51-local/
+/inkling-local/
+attempts/
+receipts/
