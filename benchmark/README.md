@@ -1,4 +1,13 @@
-# Reproduce the local SWE-bench Pro V2 HARD-51 run
+# SWE-bench Pro V2 HARD-51 on one RTX 5090
+
+| Experiment | Instructions | First replay | After offline checks |
+| --- | --- | ---: | ---: |
+| Derisked · DUNNO 1.0.2 · Max | **[Start with the Max guide](max-1.0.2/README.md)** | 37/51 | [40/51](../results/hard51-max/README.md) |
+| Harness Hub · DUNNO 1.0.0 · Medium | Use the steps below | 31/51 | [34/51](../results/hard51/README.md) |
+
+Each profile uses a different template and a separate private workspace. The runner defaults to medium. For the Max experiment, follow the linked guide from the beginning. [Recheck manifests](recheck-manifests.json) cover the nine tasks reviewed with frozen offline dependencies in both studies.
+
+## Earlier medium run
 
 The [published task table](../results/hard51/evidence/tasks.csv) records **34 solved, 16 failed, one unresolved** across the 51 official IDs. The [pre-run protocol](../results/hard51/evidence/PROTOCOL.md) keeps the unresolved task in the denominator. The confirmed fraction is 34/51 (66.7%). Even if the missing grade were positive, the result would be 35/51 (68.6%). This was an independent local run, outside the official leaderboard.
 
@@ -27,6 +36,7 @@ The host orchestrator can control Docker. Treat benchmark code and model patches
 ```bash
 set -euo pipefail
 umask 077
+export HARD51_PROFILE=medium
 export HARD51_HOME="$HOME/hard51-local"
 export HARD51_KEY_FILE="$HOME/.config/inkling-local/api-key"
 mkdir -m 700 "$HARD51_HOME"

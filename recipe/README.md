@@ -1,5 +1,7 @@
 # Serve Inkling with Harness Hub on one RTX 5090
 
+This is the everyday Pi and OMP setup. For the **40/51** experiment use the [Derisked and DUNNO 1.0.2 Max recipe](../benchmark/max-1.0.2/README.md) in a separate workspace.
+
 The server runs **original Inkling‑2‑Mini with the Harness Hub Pi adapter merged once**, plus a separate DFlash2 drafter. DUNNO 1.0.0 Minimal exposes an OpenAI-compatible API at `http://127.0.0.1:8897/v1`. Its historical model ID is `Inkling-2-Mini-Derisked`. That string is a compatibility alias. The checkpoint identity comes from the mounted files and SHA‑256.
 
 ## What to have ready

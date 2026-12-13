@@ -19,12 +19,17 @@ RUN = Path(os.environ.get("HARD51_HOME", "."))
 OUT = RUN / "receipts"
 V2 = RUN / "scale/v2"
 CONFIG = RUN / "mini_local.yaml"
-PROTOCOL = HERE.parent / "results/hard51/evidence/PROTOCOL.md"
+PROFILE = os.environ.get("HARD51_PROFILE", "medium")
+MAX = PROFILE == "max-1.0.2"
+PROTOCOL = HERE.parent / ("results/hard51-max/PROTOCOL.md" if MAX else "results/hard51/evidence/PROTOCOL.md")
+PROTOCOL_SHA = ("11470959738c21a17df42b19adf0b1f4af89c007b83c59f96310b56cc552e2b7" if MAX else
+                "c71add343f5904133c7fb071f01370d6e8c09703518fdae749cba901d816c097")
 PREFIX = "ghcr.io/scaleapi/swe-bench_pro-v2@"
 REV = "66f92766bba642462d4bbe5479e83f91f9211862"
 IDS_SHA = "6e35e84708a26443e1746ae928940555a3188654c90f3a2eb691f4f699482bd1"
 LOCK_SHA = "374671e48b91a955d877d3c14a268ece82d53e82a1e14bc4903d050a0bb74f0c"
-TEMPLATE_SHA = "a325cd3d7edd34d5ba35441cec28881dbc04e5910bcb4c62b520de542030e7d2"
+TEMPLATE_SHA = ("72cf2817ba90934d590f1875ae87510e35cdf8c0bf1fc15e10a600e616c6d4cd" if MAX else
+                "a325cd3d7edd34d5ba35441cec28881dbc04e5910bcb4c62b520de542030e7d2")
 
 
 def require(value, message):
@@ -45,6 +50,7 @@ def save(path, data):
         os.fsync(f.fileno())
 
 
+require(PROFILE in {"medium", "max-1.0.2"}, "HARD51_PROFILE must be medium or max-1.0.2")
 require(sha(HERE / "images.json") == LOCK_SHA, "Modified image lock")
 MANIFEST = json.loads((HERE / "images.json").read_bytes())
 IDS = list(MANIFEST)
@@ -104,8 +110,17 @@ def validate():
         folder.mkdir(exist_ok=True, mode=0o700)
         require(folder.resolve() == folder, "Unexpected workspace link")
     require(sha(CONFIG) == TEMPLATE_SHA, "Unexpected prompt template")
-    require(sha(PROTOCOL) == "c71add343f5904133c7fb071f01370d6e8c09703518fdae749cba901d816c097",
+    require(sha(PROTOCOL) == PROTOCOL_SHA,
             "Unexpected original protocol. Use the repository checkout with LF line endings.")
+    if MAX:
+        require(sha(RUN/"host_mini_swe_try_finally.patch") ==
+                "423c394de2f63fe8ae7ec6177eb43cc9f306c233e430f30afb434deed4b9500a",
+                "Expected the original DUNNO v1.0.2 patch for the helper definitions")
+    for folder in (OUT/"tasks", RUN/"attempts"):
+        for path in folder.glob("*.json" if folder.parent == OUT else "*/attempt.json"):
+            record = json.loads(path.read_bytes())
+            require(record["protocol_sha256"] == PROTOCOL_SHA and record["config_sha256"] == TEMPLATE_SHA,
+                    "Incompatible earlier attempt. Use a separate HARD51_HOME for each profile.")
     require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=V2, text=True).strip() == REV,
             "Scale revision")
     require(sha(V2/"SHA256SUMS") == grading.CHECKSUMS and sha(V2/"hard51_ids.txt") == IDS_SHA,
@@ -186,7 +201,7 @@ def main():
     if args.action == "self-test":
         return self_test(args.evidence)
     validate()
-    print("Verified 51 task packages, image lock and DUNNO prompt template.")
+    print(f"Verified 51 task packages, image lock and DUNNO prompt template for {PROFILE}.")
     if args.action == "check":
         return
     if args.action == "report":

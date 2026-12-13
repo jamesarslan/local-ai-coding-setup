@@ -1,8 +1,8 @@
 # How I chose a local coding setup
 
-[Current guide](../README.md) · [Server recipe](../recipe/README.md) · [Pi20 data](../results/pi20/README.md) · [HARD-51](../results/hard51/README.md)
+[Current guide](../README.md) · [Server recipe](../recipe/README.md) · [Pi20 data](../results/pi20/README.md) · [HARD-51 Medium](../results/hard51/README.md) · [HARD-51 Max](../results/hard51-max/README.md)
 
-I started with a practical question. If I point my editor and terminal at a single 5090, which configuration will finish coding jobs reliably? Changing the inference engine, the checkpoint and the agent together makes that question hard to answer. I split the work into five comparisons.
+I started with a practical question. If I point my editor and terminal at a single 5090, which configuration will finish coding jobs reliably? Changing the inference engine, the checkpoint and the agent together makes that question hard to answer. I split the work into six comparisons.
 
 ## 1. Start with a task the model can actually fail
 
@@ -56,3 +56,15 @@ The [DUNNO report](https://github.com/lotar/dunno-engine/blob/v1.0.1/BENCHMARKS.
 | 28 · Teleport `7744f72c` | 1/1 after staging netlink v1.6.0 and its dependencies. The empty baseline still wanted the online version list. | A separate diagnostic replay hit a Go type mismatch. I marked this case unresolved and gave it zero credit. |
 
 Those checks concern my saved patches only. I kept both IDs in the denominator. The next comparison I would trust is the same weights, same prompt, same time limits, same cache flags and multiple seeds across releases, with fresh grading on every patch.
+
+## 6. Run every task again on the 1.0.2 setup
+
+I wanted to know what a complete run could do on the 5090 with the [new Max recipe](../benchmark/max-1.0.2/README.md). A separate experiment on earlier misses had already informed my choice of settings. I froze the [new plan](../results/hard51-max/PROTOCOL.md) and generated a new patch for every ID. No earlier patch entered this score.
+
+**40/51 passed.** Seven earlier failures now passed. One earlier success, Open Library task 36, passed only four of eight checks this time. The 37 initial passes already exceeded the earlier 31. In both runs, staging the same offline dependencies recovered tasks 22, 24 and 51. The [nine dependency manifests](../benchmark/recheck-manifests.json) let readers check the cache identities against both sets of records.
+
+Windows Update interrupted tasks 38 and 39 before patch capture. I retained the earlier 37 grades, recorded both partial starts and resumed with the same image and settings. Both restarted tasks failed. Counting the interruptions as first-start failures leaves the result unchanged.
+
+The Max run used 3,467,629 output tokens for graded attempts, 74.2% more than the earlier setup. Aggregate agent time increased by 59.7%. Derisked, the new engine, prompt, command handling, precision settings and timeout also changed. I would use this configuration for difficult repository work and keep medium for short interactive sessions. Isolating the benefit of reasoning effort would require matching the other settings and repeating the comparison across seeds.
+
+[Every task and control](../results/hard51-max/README.md) · [Changes by task](../results/hard51-max/02-task-changes.png) · [First and final grades](../results/hard51-max/tasks.csv)

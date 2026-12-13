@@ -1,24 +1,44 @@
 # Local coding on one RTX 5090
 
-**[Build the server](recipe/README.md) · [Connect Pi or OMP](clients/README.md) · [See the experiments](docs/decisions.md) · [Check the results](results/hard51/README.md) · [Earlier research](archive/README.md)**
+**[Max recipe](benchmark/max-1.0.2/README.md) · [All 51 results](results/hard51-max/README.md) · [Daily server](recipe/README.md) · [Pi and OMP](clients/README.md) · [Research notes](docs/decisions.md) · [Archive](archive/README.md)**
 
-I wanted a coding assistant I could run on my own desktop. After comparing checkpoints, adapters and serving engines, I kept **Inkling-2-Mini with Harness Hub’s Pi adapter**, served by **DUNNO 1.0.0 Minimal** on a single 32 GB RTX 5090.
+**Inkling-2-Mini-Derisked solved 40 of 51 tasks (78.43%) on SWE-bench Pro V2 HARD-51** on my 32 GB RTX 5090. I used DUNNO 1.0.2 Minimal, maximum reasoning and mini-SWE-agent 2.4.6. I used the released Derisked weights without an additional adapter.
 
-It solved **34 of 51** tasks on SWE-bench Pro V2 HARD-51. [Scale reports 70.59% for Claude Sonnet 5.5](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard), equivalent to 36 of 51. I ran Inkling at medium effort. Scale ran Sonnet at xhigh. That two-task gap describes this one comparison. It cannot establish that the models are interchangeable.
+I graded one saved patch per task. **37 passed on the first fresh replay** and three more passed after restoring dependencies in offline grading containers. Ten failed. One unresolved case received zero credit. A Windows update interrupted two starts before patch capture. Neither restarted task passed.
 
-![One RTX 5090 solved 34 of 51. Scale’s Sonnet 5.5 result corresponds to 36 of 51. Other published mini-SWE-agent results include Gemini 4 Argon, Gemini 3.8 Flash and Claude Haiku 5.5.](results/hard51/01-5090-vs-cloud.png)
+![SWE-bench Pro V2 HARD-51. This RTX 5090 run solved 40, DUNNO’s published RTX PRO 6000 run solved 39, Scale lists Sonnet 5.5 at the equivalent of 36 and the earlier local run solved 34.](results/hard51-max/01-comparison.png)
 
-[All 51 outcomes](results/hard51/evidence/tasks.csv) · [Grading notes](results/hard51/evidence/README.md) · [All 18 published reference scores](results/hard51/03-full-context.png) · [Sources](results/hard51/scores.csv)
+[Task CSV](results/hard51-max/tasks.csv) · [Special grading cases](results/hard51-max/checks.csv) · [Run metadata](results/hard51-max/evidence/run.json) · [Frozen protocol](results/hard51-max/PROTOCOL.md) · [Offline report](results/hard51-max/report.html)
+
+[Scale lists Claude Sonnet 5.5 at 70.59%](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard), equivalent to 36/51. [DUNNO reports 39/51 on an RTX PRO 6000](https://github.com/lotar/dunno-engine/blob/v1.0.2/BENCHMARKS.md#4-swe-bench-pro-v2-hard-51-authoritative-fresh-sandbox-patchreplayagent). Both are published references. I ran the two RTX 5090 configurations independently with one seed per setup. My Max run allowed 300 seconds per shell command, compared with the reported 60 seconds for Sonnet. These figures describe different systems and budgets. This is a local evaluation outside the official leaderboard.
+
+## What changed on the 5090
+
+| Same 51 task IDs | Earlier medium | New Max |
+| --- | ---: | ---: |
+| Model | Inkling + Harness Hub Pi adapter | Inkling-2-Mini-Derisked |
+| Engine | DUNNO 1.0.0 | DUNNO 1.0.2 |
+| Output limit per request | 32,768 | 65,536 |
+| Time per shell command | 60 s | 300 s |
+| First fresh replay | 31/51 | **37/51** |
+| After dependency checks | [34/51](results/hard51/README.md) | [**40/51**](results/hard51-max/README.md) |
+| Output tokens for graded attempts | 1,990,743 | 3,467,629 |
+| Active wall time including initial grading | 3h 33m 51s | 5h 46m 59s |
+
+Both runs recovered the same three tasks, 22, 24 and 51, after restoring offline dependencies. The six-task gain held under both grading methods. Max used 74.2% more output tokens for graded attempts. The two interrupted starts consumed a further 44,231 tokens. The checkpoint, engine, prompt and budgets all changed, so the results cannot isolate the effect of reasoning effort.
+
+![Both setups solved 33 tasks. Seven were new solves, one was lost, nine failed in both runs and one remained unresolved.](results/hard51-max/02-task-changes.png)
 
 ## Start here
 
 | Goal | Start with | What you need |
 | --- | --- | --- |
 | Check the numbers | `python -I -B verify.py` | Python 3.11+, no GPU or network |
-| Serve the model | [Pinned downloads, merge and Docker build](recipe/README.md) | Linux or WSL2, Python 3.12–3.14, NVIDIA Docker support, roughly 100 GB free |
+| Reproduce the 40/51 setup | [Derisked, DUNNO 1.0.2 and Max](benchmark/max-1.0.2/README.md) | Linux or WSL2, NVIDIA Docker support and space for the task images |
+| Serve the daily model | [Pinned downloads, merge and Docker build](recipe/README.md) | Linux or WSL2, Python 3.12–3.14, NVIDIA Docker support, roughly 100 GB free |
 | Code against the local endpoint | [Isolated client profiles](clients/README.md) | Pi 1.8.0 or Oh My Pi 19.4.9 |
 | Run the 20 development tasks | [Pi20 Bench](https://github.com/jamesarslan/pi20-bench) | A disposable environment with the test toolchains |
-| Run HARD-51 | [Public runner and image lock](benchmark/README.md) | Linux Docker, Python 3.13, substantial temporary storage |
+| Reproduce the earlier 34/51 setup | [Medium runner and image lock](benchmark/README.md) | Linux Docker, Python 3.13, substantial temporary storage |
 
 ```bash
 git clone https://github.com/jamesarslan/local-ai-coding-setup.git
@@ -26,9 +46,11 @@ cd local-ai-coding-setup
 python -I -B verify.py
 ```
 
-The offline check recomputes headline counts from the published tables, validates the 51 task IDs and image digests, and checks file integrity. Running the model and executing the tests are separate steps. The [server guide](recipe/README.md) walks through the large downloads, a CPU merge, a CUDA build and an authenticated request.
+The offline check recomputes both results, checks all 51 task identities, image digests, frozen dependency manifests, launch settings and file hashes. It checks consistency of the published records. It cannot independently establish GPU execution. To explore the report locally, open [report.html](results/hard51-max/report.html) in a browser after cloning.
 
-## What runs on the desktop
+## What I use for everyday coding
+
+For writing a function, explaining code or adding a small test, I start at **medium** in Pi or OMP. For a difficult bug that spans multiple files I would try the [Max setup](benchmark/max-1.0.2/README.md). My daily checkpoint finished all 60 Pi20 attempts across three seeds. HARD-51 used a different agent, so it leaves the value of Max for routine questions open.
 
 | Component | Selected configuration |
 | --- | --- |
@@ -56,18 +78,6 @@ Those are 20 familiar tasks measured three times. I used them to choose a daily 
 
 [Per-seed results and charts](results/pi20/README.md) · [180 attempts](results/pi20/pi.csv) · [Runtime comparison](results/pi20/runtimes.csv) · [Decision log](docs/decisions.md)
 
-## What happened on HARD-51
-
-I ran every [public HARD-51 task](https://github.com/scaleapi/SWE-bench_Pro-os/tree/66f92766bba642462d4bbe5479e83f91f9211862/v2) once, with up to two concurrent agents sharing the GPU. Generation and the initial grades took **3h 33m 51s**, excluding setup and later rechecks.
-
-- **31** patches passed fresh replay initially.
-- **3** more passed after I restored missing dependencies in fresh graders. The original patches for tasks 22, 24 and 51 stayed unchanged.
-- **16** failed. **1** remained unresolved and earned zero credit. All 51 count toward the score.
-
-![Task-by-task chart of 31 initial passes, 3 after dependency restoration, 16 failures and one unresolved check.](results/hard51/02-fresh-replay.png)
-
-This is an independent desktop run. [DUNNO’s reported 39/51](https://github.com/lotar/dunno-engine/blob/v1.0.1/BENCHMARKS.md#4-swe-bench-pro-v2-hard-51-authoritative-fresh-sandbox-patchreplayagent) used a different checkpoint, an RTX PRO 6000, max effort and 300 seconds per shell command. I used 60 seconds. The [1.0.1 release note](https://github.com/lotar/dunno-engine/releases/tag/v1.0.1) also reports a separate 39-task subset. I did not use that subset for this chart.
-
 ## Reuse and attribution
 
 This repository contains my [MIT-licensed code and notes](LICENSE), client setup, evaluation tools and measured results. Model weights, benchmark source, container images and third-party software come from their publishers and retain their own terms. [Pinned model revisions and hashes](recipe/sources.json) identify the exact inputs.
@@ -76,4 +86,4 @@ Thanks to Thinking Machines, Harness Hub, Inco, [Mladen Lotar and DUNNO contribu
 
 For comparisons, include your model revision, GPU, runtime, effort, limits and all attempted tasks. Please remove credentials, raw conversations and private code from reports.
 
-[James Arslan](https://github.com/jamesarslan) · 12 December 2026
+[James Arslan](https://github.com/jamesarslan) · 13 December 2026

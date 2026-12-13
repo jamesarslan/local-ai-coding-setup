@@ -1,0 +1,29 @@
+index,initial_live,first_fresh,reviewed_fresh,empty_control_review,decision,detail
+2,tests,tests,tests,identical reviewed rejection,failed,Required checks still failed or were missing.
+4,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+14,tests,tests,tests,compile_rejection,solved,All required checks passed on fresh replay.
+15,tests,tests,tests,compile_rejection,solved,All required checks passed on fresh replay.
+16,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+17,go_dependencies_missing,go_dependencies_missing,go_dependencies_missing,staged_import_not_declared,failed,The patch redirected a Go dependency to a local replacement that lacked a required subpackage. The build stopped before tests ran. The reference patch passed with the same staged cache.
+18,go_dependencies_missing,go_dependencies_missing,go_dependencies_missing,staged_import_not_declared,failed,The frozen cache lacked the requested AWS ECR release. A separate offline check with five authenticated versions reached a compiler error in a new field access. The reference passed 6/6. No tests ran on the submitted code.
+19,no_tests,no_tests,no_tests,identical reviewed rejection,failed,"The patch changed a configuration field from a value to a pointer. Existing callers no longer compiled, so no tests ran."
+20,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+21,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+22,tests,go_dependencies_missing,tests,tests,solved,All required checks passed on fresh replay.
+24,go_dependencies_missing,go_dependencies_missing,tests,tests,solved,All required checks passed on fresh replay.
+25,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+26,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+27,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+28,go_dependencies_missing,go_dependencies_missing,no_tests,unresolved,unresolved,Offline empty baseline could not resolve the Go module version list. Zero credit.
+29,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+30,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+32,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+34,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+37,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+39,tests,tests,tests,identical reviewed rejection,failed,Required checks still failed or were missing.
+40,tests,tests,tests,compile_rejection,solved,All required checks passed on fresh replay.
+42,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+43,tests,tests,tests,same reviewed rejection (raw Jest outcomes),solved,All required checks passed on fresh replay.
+46,tests,tests,tests,same reviewed rejection (order ignored),solved,All required checks passed on fresh replay.
+47,tests,tests,tests,identical reviewed rejection,solved,All required checks passed on fresh replay.
+51,no_tests,no_tests,tests,tests,solved,All required checks passed on fresh replay.

@@ -5,6 +5,7 @@ from decimal import Decimal
 import hashlib
 from itertools import product
 import json
+import os
 from pathlib import Path
 import re
 import runpy
@@ -16,6 +17,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 PI = ROOT / "results/pi20"
 HARD = ROOT / "results/hard51"
+MAX = ROOT / "results/hard51-max"
 SEEDS = (113, 227, 349)
 # Clean, timeouts, output tokens, elapsed seconds, calls, tool errors
 TOTALS = {
@@ -45,7 +47,8 @@ def manifest(base):
         require(hashlib.sha256(file.read_bytes()).hexdigest() == digest, name)
         seen.add(name)
     files = {f.relative_to(base).as_posix() for f in base.rglob("*")
-             if f.is_file() and f.suffix in {".csv", ".json", ".png", ".py", ".md"}}
+             if f.is_file() and (f.suffix in {".csv", ".json", ".png", ".py", ".md", ".html"}
+                                 or (f.name == "SHA256SUMS" and f.parent != base))}
     require(files == seen, f"{base.name} manifest coverage {files ^ seen}")
     print(f"{base.name} | {len(seen)} file hashes verified", flush=True)
 
@@ -133,6 +136,51 @@ def hard51():
         require(len(matches) == 1 and matches[0]["percent"] == f"{100 * count / 51:.2f}", name)
 
 
+def hard51_max():
+    require(hashlib.sha256((MAX / "SHA256SUMS").read_bytes()).hexdigest() ==
+            "997f8dc247c140f291e4281993b7cddd7c1ec96946c187416a1c0686dc117626", "Max report manifest")
+    manifest(MAX)
+    evidence = MAX / "evidence"
+    prior = HARD / "evidence/tasks.csv"
+    subprocess.run([sys.executable, "-I", "-B", str(evidence / "verify.py"),
+                    "--medium-csv", str(prior)], check=True)
+    measured = json.loads((evidence / "run.json").read_bytes())["settings"]
+    profile = ROOT / "benchmark/max-1.0.2"
+    require(json.loads((profile / "profile.json").read_bytes())["settings"] == measured,
+            "Max recipe must match the measured launch")
+    subprocess.run([sys.executable, "-I", "-B", str(profile / "server.py"), "self-test"], check=True)
+    for mode in ("medium", "max-1.0.2"):
+        subprocess.run([sys.executable, "-I", "-B", str(ROOT / "benchmark/run.py"), "self-test"],
+                       env=dict(os.environ, HARD51_PROFILE=mode), check=True)
+    rows = read(MAX / "tasks.csv")
+    caches = json.loads((ROOT / "benchmark/recheck-manifests.json").read_bytes())
+    for i, (row, old) in enumerate(zip(rows, read(prior), strict=True), 1):
+        task = json.loads((evidence / f"tasks/{i:02}.json").read_bytes())
+        final = (task["staged"] or task)["fresh"]
+        if task["staged"] is not None:
+            cache = json.dumps(caches.pop(str(i)), sort_keys=True, separators=(",", ":")).encode()
+            require(hashlib.sha256(cache).hexdigest() == task["staged"]["cache_sha256"]
+                    == old["cache_manifest_sha256"], f"Frozen verifier dependencies {i}")
+        require(int(row["index"]) == i == task["index"] and row["task"] == old["task"] == task["task"]
+                and task["image_digest"] == old["image_digest"]
+                and row["medium_outcome"] == old["outcome"] == task["medium"]["outcome"]
+                and row["outcome"] == task["decision"]["outcome"]
+                and row["patch_sha256"] == task["attempt"]["patch_sha256"]
+                and int(row["output_tokens"]) == task["attempt"]["output_tokens"]
+                and int(row["initial_reward"]) == task["fresh"]["reward"]
+                and int(row["final_reward"]) == final["reward"] and int(row["passed"]) == final["required_passed"],
+                f"Max task {i}")
+    require(not caches, "Unexpected verifier dependencies")
+    summary = json.loads((evidence / "summary.json").read_bytes())
+    require(Counter(r["outcome"] for r in rows) == {"solved": 40, "failed": 10, "unresolved": 1}
+            and total(rows, "initial_reward") == 37 and total(rows, "output_tokens") == 3467629
+            and summary["first_start_solves_ungraded_as_zero"] == 40
+            and summary["staged_recoveries"] == [22, 24, 51]
+            and summary["gained"] == [1, 7, 23, 33, 34, 37, 46] and summary["lost"] == [36],
+            "Max comparison")
+    print("HARD-51 | 31 to 37 on first replay, 34 to 40 after offline dependency checks")
+
+
 def profiles():
     client = runpy.run_path(str(ROOT / "clients/init.py"))
     with tempfile.TemporaryDirectory() as work:
@@ -176,6 +224,7 @@ if __name__ == "__main__":
     manifest(HARD)
     pi20()
     hard51()
+    hard51_max()
     profiles()
     links()
     print("Offline checks passed. No model or task was run.")

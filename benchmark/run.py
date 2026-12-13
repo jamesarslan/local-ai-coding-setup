@@ -25,10 +25,22 @@ import grading
 
 ENDPOINT="http://127.0.0.1:8897"
 ALIAS="Inkling-2-Mini-Derisked"
+VARIANT="Derisked" if prep.MAX else "HarnessHub"
+ENGINE="dunno102" if prep.MAX else "dunno100"
+EFFORT="max" if prep.MAX else "medium"
+MAX_TOKENS=65536 if prep.MAX else 32768
+CMD_LIMIT=300 if prep.MAX else 60
 LIMITS=["--rm","--pull=never","--network=none","--cpus=1","--memory=4g",
         "--pids-limit=1024","--security-opt=no-new-privileges","--stop-timeout=2",
-        "--label","inkling.hard51.agent=HarnessHub","--entrypoint=/usr/bin/env"]
-CMD_LIMIT=60
+        "--label","inkling.hard51.agent="+VARIANT,"--entrypoint=/usr/bin/env"]
+
+def completion(messages, tool, attempt_id):
+    body=dict(model=ALIAS,messages=messages,tools=[tool],seed=113,temperature=1.0,
+              reasoning_effort=EFFORT,parallel_tool_calls=True,max_tokens=MAX_TOKENS)
+    headers={"Content-Type":"application/json"}
+    if prep.MAX:
+        headers["X-Dunno-Attempt-Id"]=attempt_id
+    return json.dumps(body).encode(),headers
 
 def local_key():
     path=Path(os.environ["HARD51_KEY_FILE"])
@@ -62,6 +74,7 @@ def single(i, dry=False):
     require(version("mini-swe-agent")=="2.4.6","Agent version")
     task=IDS[i-1]
     image=prep.wait_image(i)
+    attempt_id=secrets.token_hex(8)
     dest=RUN/"attempts"/f"{i:02}"
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),LocalOnly())
     if not dry:
@@ -69,12 +82,19 @@ def single(i, dry=False):
         with opener.open(ENDPOINT+"/health",timeout=10) as r:
             health=json.load(r)
         require(health.get("status")=="ok" and health.get("proxy_minimal_mode") is True,"DUNNO Minimal")
+        if prep.MAX:
+            require(health.get("release")=="1.0.2" and health.get("context_compact_token_limit")==210000
+                    and health.get("compact_structured") is True and not health.get("compact_delete_only"),
+                    "Expected the dedicated DUNNO 1.0.2 Max server")
         token=local_key()
     config=yaml.safe_load(prep.CONFIG.read_text())
     prompt=(V2/"tasks"/task/"instruction.md").read_text()
     spec=config['agent']
     require(spec['step_limit']==0 and spec['cost_limit']==0,"Step caps")
     spec.update(wall_time_limit_seconds=2940)
+    if prep.MAX:
+        import hygiene
+        require(config["model"]["model_kwargs"]["reasoning_effort"]=="max", "Published effort")
     config['model'].update(model_name="openai/"+ALIAS,model_kwargs={},cost_tracking="ignore_errors")
     class Model(LitellmModel):
         abort_exceptions=[Exception]
@@ -86,12 +106,11 @@ def single(i, dry=False):
                     arguments=json.dumps(dict(command="echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"))))
                 msg=dict(role="assistant",content="",tool_calls=[call])
                 return litellm.ModelResponse(choices=[dict(message=msg,finish_reason="tool_calls")])
-            body=dict(model=ALIAS,messages=messages,tools=[BASH_TOOL],seed=113,temperature=1.0,
-                      reasoning_effort="medium", parallel_tool_calls=True, max_tokens=32768)
-            raw=json.dumps(body).encode()
+            raw,headers=completion(messages,BASH_TOOL,attempt_id)
             require(token.encode() not in raw,"Local credential")
+            headers["Authorization"]="Bearer "+token
             req=urllib.request.Request(ENDPOINT+"/v1/chat/completions",data=raw,
-                headers={"Content-Type":"application/json","Authorization":"Bearer "+token})
+                headers=headers)
             self.sent+=1
             if self.sent==1:
                 save(dest/"started.json",dict(task=task,index=i,started=now(),runner_hash=sha(Path(__file__))))
@@ -106,6 +125,8 @@ def single(i, dry=False):
                      output_tokens=usage['completion_tokens'],seconds=round(time.monotonic()-t,3),
                      request_sha256=hashlib.sha256(raw).hexdigest(),
                      response_sha256=hashlib.sha256(json.dumps(data).encode()).hexdigest())
+            if prep.MAX:
+                log.update(attempt_id=attempt_id,finish=data["choices"][0].get("finish_reason"))
             with (dest/"usage.jsonl").open("a") as f:
                 f.write(json.dumps(log)+"\n")
             return litellm.ModelResponse(**data)
@@ -113,13 +134,21 @@ def single(i, dry=False):
         def _calculate_cost(self,response):
             return dict(cost=0)
 
-    class Environment(DockerEnvironment):
+    class MediumEnvironment(DockerEnvironment):
         tools=errors=0
         def execute(self,action,**kw):
             self.tools+=1
             r=super().execute(action,**kw)
             self.errors+=int(r.get("returncode")!=0)
             return r
+
+    Base=hygiene.make_environment(DockerEnvironment,2940) if prep.MAX else MediumEnvironment
+    class Environment(Base):
+        def get_template_vars(self,**kwargs):
+            result=super().get_template_vars(**kwargs)
+            if prep.MAX:
+                result.update(self.uname_info)
+            return result
         def cleanup(self):
             cid=getattr(self,'container_id',None)
             if cid:
@@ -140,6 +169,11 @@ def single(i, dry=False):
                 image+"|none|false|0","Docker agent isolation")
         sp.run(["docker","exec",cid,"bash","-lc","[ ! -e /tests ] && [ ! -e /solution ] && "
                 "command -v timeout && git rev-parse --is-inside-work-tree"],capture_output=True,check=True)
+        if prep.MAX:
+            uname=sp.check_output(["docker","exec",cid,"bash","-c","uname -s && uname -n && uname -r && uname -v && uname -m"],
+                                  text=True,timeout=30).splitlines()
+            require(len(uname)==5 and uname[0]=="Linux","Unexpected sandbox uname")
+            sandbox.uname_info=dict(zip(("system","node","release","version","machine"),uname))
         if not dry:
             dest.mkdir(parents=True,exist_ok=False)
         start=now()
@@ -157,24 +191,36 @@ def single(i, dry=False):
         finally:
             signal.alarm(0)
         elapsed=round(time.monotonic()-t,3)
+        if prep.MAX:
+            sandbox.cancel()
+        capture=hygiene.capture_command() if prep.MAX else "git add -A && git diff --cached"
+        capture_args=["docker","exec","-w","/app",cid,"bash","-c",capture]
         if dry:
             require(status=="Submitted" and sandbox.tools==1,"Offline test "+status)
+            if prep.MAX:
+                sample=sp.run(capture_args,timeout=120,capture_output=True)
+                require(sample.returncode==0 and not sample.stdout and b"git add -A failed" not in sample.stderr,
+                        "Offline capture")
             print("Offline mini-SWE-agent smoke test passed")
             return
         patch=dest/"model.patch"
         with patch.open("xb") as f:
-            p=sp.run(["docker","exec","-w","/app",cid,"bash","-c","git add -A && git diff --cached"],
-                     timeout=120,stdout=f,stderr=sp.DEVNULL)
-        require(p.returncode==0,"Patch capture")
-        sp.run(["docker","exec","-w","/app",cid,"git","reset","-q"],timeout=60,check=True,capture_output=True)
-        info=dict(task=task,index=i,engine="dunno100",variant="HarnessHub",effort="medium",seed=113,
-                  temp=1,timeout=3000,command_timeout=60,agent="mini-swe-agent 2.4.6",image_digest=MANIFEST[task]["digest"],
+            p=sp.run(capture_args,timeout=120,stdout=f,stderr=sp.PIPE)
+        require(p.returncode==0 and b"git add -A failed" not in p.stderr,"Patch capture")
+        if not prep.MAX:
+            sp.run(["docker","exec","-w","/app",cid,"git","reset","-q"],timeout=60,check=True,capture_output=True)
+        info=dict(task=task,index=i,engine=ENGINE,variant=VARIANT,effort=EFFORT,seed=113,
+                  temp=1,timeout=3000,command_timeout=CMD_LIMIT,max_tokens=MAX_TOKENS,
+                  agent="mini-swe-agent 2.4.6",image_digest=MANIFEST[task]["digest"],
                   started=start,elapsed=elapsed,status=status,tools=sandbox.tools,tool_errors=sandbox.errors,
                   requests=model.sent,responses=model.done,output_tokens=model.generated,
                   patch_sha256=sha(patch),patch_bytes=patch.stat().st_size,
                   usage_sha256=sha(dest/"usage.jsonl") if model.done else None,
                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                   protocol_sha256=sha(prep.PROTOCOL),config_sha256=sha(prep.CONFIG),runner_sha256=sha(Path(__file__)))
+        if prep.MAX:
+            info.update(attempt_id=attempt_id,host_patch_sha256=hygiene.PATCH_SHA256,hygiene_sha256=sha(HERE/"hygiene.py"),
+                        pipelines=sandbox.pipelines,pipeline_failures=sandbox.pipeline_failures,stall_warnings=sandbox.warnings)
         save(dest/"attempt.json",info)
         print(f"Captured {i:02} {status} {elapsed:.1f}s {model.done} calls {model.generated} tokens {info['patch_bytes']} bytes",flush=True)
         require(model.done>0,"No model response")
@@ -240,9 +286,30 @@ def run(start,end):
         for f in pending:
             f.result()
 
+def self_test():
+    # No key, model, agent installation, Linux or Docker required.
+    raw,headers=completion([],{"type":"function"},"0011223344556677")
+    request=json.loads(raw)
+    if prep.MAX:
+        settings=json.loads((HERE/"max-1.0.2/profile.json").read_bytes())["settings"]
+        require(headers.get("X-Dunno-Attempt-Id")=="0011223344556677", "Attempt isolation")
+    else:
+        settings={"effort":"medium","max_tokens":32768,"variant":"HarnessHub","command_timeout":60,
+                  "seed":113,"temperature":1}
+        require("X-Dunno-Attempt-Id" not in headers,"Original headers")
+    require(request["reasoning_effort"]==settings["effort"] and request["max_tokens"]==settings["max_tokens"]
+            and request["temperature"]==settings["temperature"] and request["seed"]==settings["seed"]
+            and CMD_LIMIT==settings["command_timeout"] and VARIANT==settings["variant"]
+            and request["parallel_tool_calls"] is True and "Authorization" not in headers,
+            "Request profile")
+    require(sha(prep.PROTOCOL)==prep.PROTOCOL_SHA, "Original protocol")
+    print(f"Runner | {VARIANT}, {EFFORT}, {MAX_TOKENS} output tokens, {CMD_LIMIT}s per shell command")
+
 if __name__=="__main__":
     os.umask(0o077)
-    if sys.argv[1:]==["smoke"]:
+    if sys.argv[1:]==["self-test"]:
+        self_test()
+    elif sys.argv[1:]==["smoke"]:
         prep.validate()
         single(1,True)
     elif sys.argv[1:2]==["one"]:
