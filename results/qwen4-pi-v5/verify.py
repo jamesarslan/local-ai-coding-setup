@@ -14,10 +14,11 @@ def require(ok, label):
 
 
 def check_files():
-    files = sorted(p for p in HERE.iterdir() if p.is_file() and p.name != "SHA256SUMS")
+    files = [p for p in HERE.iterdir() if p.is_file() and p.name != "SHA256SUMS"]
     actual = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in files]
     listed = (HERE / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
-    require(len(files) == 6 and actual == listed, "SHA256SUMS and package contents")
+    # Path ordering varies between Windows and POSIX. Check every name and digest independent of order.
+    require(len(files) == 6 and sorted(actual) == sorted(listed), "SHA256SUMS and package contents")
 
 
 def check_pair(row, ref):
