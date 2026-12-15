@@ -1,6 +1,40 @@
 # Local coding on one RTX 5090
 
-**[Max recipe](benchmark/max-1.0.2/README.md) · [All 51 results](results/hard51-max/README.md) · [Daily server](recipe/README.md) · [Pi and OMP](clients/README.md) · [Research notes](docs/decisions.md) · [Archive](archive/README.md)**
+I use a single 32 GB RTX 5090 for two kinds of work. With Inkling, I measured how often an agent could finish a coding task. With Qwen4, I trained a small adapter and checked which tool decisions it changed. This repository includes the settings, launchers and results for both.
+
+## Choose a recipe
+
+| I want to… | Start here | What I measured |
+| --- | --- | --- |
+| Work on code in Pi or Oh My Pi | [Inkling daily](recipe/README.md) · Harness Hub adapter, DUNNO 1.0.0 | [60/60 clean attempts](results/pi20/README.md) on 20 Pi20 tasks across three seeds |
+| Run my own LoRA with Pi and llama.cpp | [Qwen4 Pi-Agent v5.0](recipe/qwen4/README.md) · 25.87 MiB, rank 8 | [1,617/1,820 correct](results/qwen4-pi-v5/README.md) on BFCL v3, up from 1,377 with stock Qwen4 |
+| Reproduce my hardest repository benchmark | [Inkling Max](benchmark/max-1.0.2/README.md) · Derisked, DUNNO 1.0.2 | [40/51 solved](results/hard51-max/README.md) on SWE-bench Pro V2 HARD-51 |
+
+The tests use different tasks, clients and budgets. Choose by workflow. Run one server at a time on this GPU. Inkling uses port `8897` and Qwen4 uses `10540`.
+
+**Explore the studies**　[Inkling on one RTX 5090](https://jamesarslan.com/inkling-rtx-5090) · [Qwen4 Pi-Agent](https://jamesarslan.com/qwen4-pi-agent) · [Research notes](docs/decisions.md) · [Earlier experiments](archive/README.md)
+
+### Check the records without a GPU
+
+```bash
+git clone https://github.com/jamesarslan/local-ai-coding-setup.git
+cd local-ai-coding-setup
+python -I -B verify.py
+```
+
+The check runs offline with Python 3.11+ and its standard library. It checks the Inkling task identities, grading records and client profiles, then verifies the Qwen4 artifact pins and recomputes 32 paired comparisons from the published counts. It validates the saved evidence. Running a server or generating new patches is a separate step.
+
+## Qwen4 Pi-Agent v5.0 for tool use
+
+I wanted a coding agent that could decide when to call a tool and when to ask for a missing detail. I tested 22 adapters across five rounds. The version I released is about a quarter the size of v4.0 and loads alongside the two base GGUF shards.
+
+On the same seven BFCL v3 splits, **errors fell from 443 to 203** compared with stock Qwen4. The new adapter fixed 276 cases and missed 36 that stock had right. It also finished 53 of 60 Pi20 attempts cleanly. The gain against v4 on BFCL was just 18 cases and remained uncertain after correcting for 16 comparisons. Stock still solved the most Aider Polyglot tasks.
+
+[Run the 256K server](recipe/qwen4/README.md) · [Download the adapter](https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA/tree/v5.0) · [Paired results](results/qwen4-pi-v5/README.md) · [CSV](results/qwen4-pi-v5/paired.csv) · [JSON](results/qwen4-pi-v5/results.json) · [24-second film](https://jamesarslan.com/research/qwen4-pi-agent-v5/film.mp4)
+
+[![Qwen4 Pi-Agent v5.0. 54% fewer BFCL errors compared with stock Qwen4, on one RTX 5090.](recipe/qwen4/cover.png)](https://jamesarslan.com/qwen4-pi-agent)
+
+## Inkling on SWE-bench Pro V2 HARD-51
 
 **Inkling-2-Mini-Derisked solved 40 of 51 tasks (78.43%) on SWE-bench Pro V2 HARD-51** on my 32 GB RTX 5090. I used DUNNO 1.0.2 Minimal, maximum reasoning and mini-SWE-agent 2.4.6. I used the released Derisked weights without an additional adapter.
 
@@ -12,7 +46,7 @@ I graded one saved patch per task. **37 passed on the first fresh replay** and t
 
 [Scale lists Claude Sonnet 5.5 at 70.59%](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard), equivalent to 36/51. [DUNNO reports 39/51 on an RTX PRO 6000](https://github.com/lotar/dunno-engine/blob/v1.0.2/BENCHMARKS.md#4-swe-bench-pro-v2-hard-51-authoritative-fresh-sandbox-patchreplayagent). Both are published references. I ran the two RTX 5090 configurations independently with one seed per setup. My Max run allowed 300 seconds per shell command, compared with the reported 60 seconds for Sonnet. These figures describe different systems and budgets. This is a local evaluation outside the official leaderboard.
 
-## What changed on the 5090
+### What changed on the 5090
 
 | Same 51 task IDs | Earlier medium | New Max |
 | --- | ---: | ---: |
@@ -29,26 +63,19 @@ Both runs recovered the same three tasks, 22, 24 and 51, after restoring offline
 
 ![Both setups solved 33 tasks. Seven were new solves, one was lost, nine failed in both runs and one remained unresolved.](results/hard51-max/02-task-changes.png)
 
-## Start here
+### Reproduce an Inkling run
 
 | Goal | Start with | What you need |
 | --- | --- | --- |
-| Check the numbers | `python -I -B verify.py` | Python 3.11+, no GPU or network |
 | Reproduce the 40/51 setup | [Derisked, DUNNO 1.0.2 and Max](benchmark/max-1.0.2/README.md) | Linux or WSL2, NVIDIA Docker support and space for the task images |
 | Serve the daily model | [Pinned downloads, merge and Docker build](recipe/README.md) | Linux or WSL2, Python 3.12–3.14, NVIDIA Docker support, roughly 100 GB free |
 | Code against the local endpoint | [Isolated client profiles](clients/README.md) | Pi 1.8.0 or Oh My Pi 19.4.9 |
 | Run the 20 development tasks | [Pi20 Bench](https://github.com/jamesarslan/pi20-bench) | A disposable environment with the test toolchains |
 | Reproduce the earlier 34/51 setup | [Medium runner and image lock](benchmark/README.md) | Linux Docker, Python 3.13, substantial temporary storage |
 
-```bash
-git clone https://github.com/jamesarslan/local-ai-coding-setup.git
-cd local-ai-coding-setup
-python -I -B verify.py
-```
+Open the [offline report](results/hard51-max/report.html) in a browser after cloning to inspect individual task results and grading outcomes.
 
-The offline check recomputes both results, checks all 51 task identities, image digests, frozen dependency manifests, launch settings and file hashes. It checks consistency of the published records. It cannot independently establish GPU execution. To explore the report locally, open [report.html](results/hard51-max/report.html) in a browser after cloning.
-
-## What I use for everyday coding
+## Inkling for everyday coding
 
 For writing a function, explaining code or adding a small test, I start at **medium** in Pi or OMP. For a difficult bug that spans multiple files I would try the [Max setup](benchmark/max-1.0.2/README.md). My daily checkpoint finished all 60 Pi20 attempts across three seeds. HARD-51 used a different agent, so it leaves the value of Max for routine questions open.
 
@@ -80,10 +107,10 @@ Those are 20 familiar tasks measured three times. I used them to choose a daily 
 
 ## Reuse and attribution
 
-This repository contains my [MIT-licensed code and notes](LICENSE), client setup, evaluation tools and measured results. Model weights, benchmark source, container images and third-party software come from their publishers and retain their own terms. [Pinned model revisions and hashes](recipe/sources.json) identify the exact inputs.
+This repository contains my [MIT-licensed code and notes](LICENSE), client setup, evaluation tools and measured results. Model weights, benchmark source, container images and third-party software come from their publishers and retain their own terms. Check the pinned revisions and hashes for [Inkling](recipe/sources.json) and [Qwen4](recipe/qwen4/sources.json). The [Qwen4 Pi-Agent adapter](https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA/tree/v5.0) is distributed separately under Apache 2.0.
 
-Thanks to Thinking Machines, Harness Hub, Inco, [Mladen Lotar and DUNNO contributors](https://github.com/lotar/dunno-engine), the [Pi](https://github.com/earendil-works/pi), [OMP](https://github.com/can1357/oh-my-pi) and [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) teams, and [Scale](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard) for the public task set and reference results.
+Thanks to the Qwen, Unsloth and [llama.cpp](https://github.com/ggml-org/llama.cpp) teams, Thinking Machines, Harness Hub, Inco, [Mladen Lotar and DUNNO contributors](https://github.com/lotar/dunno-engine), the [Pi](https://github.com/earendil-works/pi), [OMP](https://github.com/can1357/oh-my-pi) and [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) teams, and [Scale](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard) for the public task set and reference results.
 
 For comparisons, include your model revision, GPU, runtime, effort, limits and all attempted tasks. Please remove credentials, raw conversations and private code from reports.
 
-[James Arslan](https://github.com/jamesarslan) · 13 December 2026
+[James Arslan](https://github.com/jamesarslan) · 15 December 2026

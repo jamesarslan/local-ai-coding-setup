@@ -226,5 +226,7 @@ if __name__ == "__main__":
     hard51()
     hard51_max()
     profiles()
+    subprocess.run([sys.executable, "-I", "-B", str(ROOT / "recipe/qwen4/test_serve.py")], check=True)
+    subprocess.run([sys.executable, "-I", "-B", str(ROOT / "results/qwen4-pi-v5/verify.py")], check=True)
     links()
     print("Offline checks passed. No model or task was run.")

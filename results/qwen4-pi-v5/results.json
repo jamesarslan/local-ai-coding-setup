@@ -1,0 +1,762 @@
+{
+  "report": "Qwen4 Pi-Agent v5.0",
+  "date": "2026-12-15",
+  "hardware": "Single NVIDIA RTX 5090 32 GB",
+  "engine": "llama.cpp b13043",
+  "pi": "1.8.0",
+  "adapter": {
+    "version": "v5.0",
+    "rank": 8,
+    "lora_alpha": 16,
+    "gguf_file": "Qwen4-35B-A3B-Pi-Agent-v5-LoRA-F16.gguf",
+    "gguf_size_mib": 25.87,
+    "gguf_sha256": "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f",
+    "peft_sha256": "c1c600c2c280a81e333007e90369c3d4a97f7e75b8bf971b1409ec2614c8187a",
+    "hf_repo": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+    "hf_tag": "v5.0",
+    "hf_revision": "7dd76ade63c4ddfab6c46a54b120afe3379ca4bf",
+    "v4_tag": "v4.0",
+    "v4_revision": "8c7bd7f57076db42e5ad9b14f41d3978f774b081"
+  },
+  "base": {
+    "model": "unsloth/Qwen4-35B-A3B-GGUF",
+    "quant": "UD-IQ4_XS",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+  },
+  "recommended_runtime": {
+    "mtp": "--spec-type draft-mtp --spec-draft-n-max 5",
+    "context_32gb": 262144,
+    "kv_cache": "-fa on -ctk q8_0 -ctv q8_0",
+    "sampling": "--temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0",
+    "reasoning_budget": 3072
+  },
+  "images": {
+    "cover_en": {
+      "png": "qwen4-pi-v5-cover-en.png",
+      "width": 1200,
+      "height": 630,
+      "webp_1200": "qwen4-pi-v5-cover-en-1200.webp",
+      "webp_720": "qwen4-pi-v5-cover-en-720.webp",
+      "alt_en": "Qwen4-35B-A3B Pi-Agent v5.0: 25.87 MiB Rank-8 LoRA, 88.85% BFCL v3, 53/60 clean Pi20, 268 tok/s MTP-5 on one RTX 5090",
+      "alt_sv": ""
+    },
+    "evidence_en": {
+      "png": "qwen4-pi-v5-evidence-en.png",
+      "width": 1600,
+      "height": 960,
+      "webp_1200": "qwen4-pi-v5-evidence-en-1200.webp",
+      "webp_720": "qwen4-pi-v5-evidence-en-720.webp",
+      "alt_en": "Paired 11-suite benchmark comparison of Stock Qwen4, Pi-Agent v4.0, and Pi-Agent v5.0 on one RTX 5090",
+      "alt_sv": ""
+    },
+    "efficiency_en": {
+      "png": "qwen4-pi-v5-efficiency-en.png",
+      "width": 1600,
+      "height": 840,
+      "webp_1200": "qwen4-pi-v5-efficiency-en-1200.webp",
+      "webp_720": "qwen4-pi-v5-efficiency-en-720.webp",
+      "alt_en": "Pi-Agent v5.0 4.0x adapter size reduction, MTP-5 decode throughput (+25.5%), and agent wall-time savings vs v4.0",
+      "alt_sv": ""
+    },
+    "cover_sv": {
+      "png": "qwen4-pi-v5-cover-sv.png",
+      "width": 1200,
+      "height": 630,
+      "webp_1200": "qwen4-pi-v5-cover-sv-1200.webp",
+      "webp_720": "qwen4-pi-v5-cover-sv-720.webp",
+      "alt_en": "",
+      "alt_sv": "Qwen4-35B-A3B Pi-Agent v5.0: 25,87 MiB Rank-8 LoRA, 88,85 % BFCL v3, 53/60 rena i Pi20, 268 tok/s med MTP-5 p\u00e5 ett RTX 5090"
+    },
+    "evidence_sv": {
+      "png": "qwen4-pi-v5-evidence-sv.png",
+      "width": 1600,
+      "height": 960,
+      "webp_1200": "qwen4-pi-v5-evidence-sv-1200.webp",
+      "webp_720": "qwen4-pi-v5-evidence-sv-720.webp",
+      "alt_en": "",
+      "alt_sv": "Parad j\u00e4mf\u00f6relse \u00f6ver 11 benchmarksviter mellan Stock Qwen4, Pi-Agent v4.0 och Pi-Agent v5.0 p\u00e5 ett RTX 5090"
+    },
+    "efficiency_sv": {
+      "png": "qwen4-pi-v5-efficiency-sv.png",
+      "width": 1600,
+      "height": 840,
+      "webp_1200": "qwen4-pi-v5-efficiency-sv-1200.webp",
+      "webp_720": "qwen4-pi-v5-efficiency-sv-720.webp",
+      "alt_en": "",
+      "alt_sv": "Pi-Agent v5.0 4,0\u00d7 mindre adapter, MTP-5 avkodningshastighet (+25,5 %) och tidsbesparing mot v4.0"
+    }
+  },
+  "suites": [
+    {
+      "id": "bfcl_v3",
+      "label_en": "BFCL v3 (7 splits)",
+      "label_sv": "BFCL v3 (7 deltest)",
+      "n": 1820,
+      "stock": 1377,
+      "v4": 1599,
+      "v5": 1617,
+      "vs_stock": {
+        "n": 1820,
+        "cand": 1617,
+        "ref": 1377,
+        "cand_pct": 88.85,
+        "ref_pct": 75.66,
+        "wins": 276,
+        "losses": 36,
+        "delta_pp": 13.19,
+        "ci_lo_pp": 11.43,
+        "ci_hi_pp": 15.0,
+        "p_exact": 5.579977048812958e-47,
+        "p_holm": 8.927963278100733e-46
+      },
+      "vs_v4": {
+        "n": 1820,
+        "cand": 1617,
+        "ref": 1599,
+        "cand_pct": 88.85,
+        "ref_pct": 87.86,
+        "wins": 32,
+        "losses": 14,
+        "delta_pp": 0.99,
+        "ci_lo_pp": 0.27,
+        "ci_hi_pp": 1.7,
+        "p_exact": 0.011351591436778108,
+        "p_holm": 0.18162546298844973
+      }
+    },
+    {
+      "id": "ifeval_strict",
+      "label_en": "IFEval Strict",
+      "label_sv": "IFEval Strikt",
+      "n": 541,
+      "stock": 423,
+      "v4": 424,
+      "v5": 429,
+      "vs_stock": {
+        "n": 541,
+        "cand": 429,
+        "ref": 423,
+        "cand_pct": 79.3,
+        "ref_pct": 78.19,
+        "wins": 50,
+        "losses": 44,
+        "delta_pp": 1.11,
+        "ci_lo_pp": -2.4,
+        "ci_hi_pp": 4.62,
+        "p_exact": 0.606295937693966,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 541,
+        "cand": 429,
+        "ref": 424,
+        "cand_pct": 79.3,
+        "ref_pct": 78.37,
+        "wins": 35,
+        "losses": 30,
+        "delta_pp": 0.92,
+        "ci_lo_pp": -2.03,
+        "ci_hi_pp": 3.88,
+        "p_exact": 0.620144765081303,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "pi_mcp_off",
+      "label_en": "Pi+MCP (Thinking Off)",
+      "label_sv": "Pi+MCP (Utan resonemang)",
+      "n": 240,
+      "stock": 183,
+      "v4": 204,
+      "v5": 206,
+      "vs_stock": {
+        "n": 240,
+        "cand": 206,
+        "ref": 183,
+        "cand_pct": 85.83,
+        "ref_pct": 76.25,
+        "wins": 27,
+        "losses": 4,
+        "delta_pp": 9.58,
+        "ci_lo_pp": 5.42,
+        "ci_hi_pp": 14.17,
+        "p_exact": 3.39532271027565e-05,
+        "p_holm": 0.0004413919523358345
+      },
+      "vs_v4": {
+        "n": 240,
+        "cand": 206,
+        "ref": 204,
+        "cand_pct": 85.83,
+        "ref_pct": 85.0,
+        "wins": 5,
+        "losses": 3,
+        "delta_pp": 0.83,
+        "ci_lo_pp": -1.25,
+        "ci_hi_pp": 3.33,
+        "p_exact": 0.7265625,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "pi_mcp_sampled",
+      "label_en": "Pi+MCP (Thinking On)",
+      "label_sv": "Pi+MCP (Med resonemang)",
+      "n": 240,
+      "stock": 186,
+      "v4": 208,
+      "v5": 209,
+      "vs_stock": {
+        "n": 240,
+        "cand": 209,
+        "ref": 186,
+        "cand_pct": 87.08,
+        "ref_pct": 77.5,
+        "wins": 30,
+        "losses": 7,
+        "delta_pp": 9.58,
+        "ci_lo_pp": 5.0,
+        "ci_hi_pp": 14.58,
+        "p_exact": 0.00019107642583549023,
+        "p_holm": 0.0022929171100258827
+      },
+      "vs_v4": {
+        "n": 240,
+        "cand": 209,
+        "ref": 208,
+        "cand_pct": 87.08,
+        "ref_pct": 86.67,
+        "wins": 7,
+        "losses": 6,
+        "delta_pp": 0.42,
+        "ci_lo_pp": -2.5,
+        "ci_hi_pp": 3.33,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "bfcl_pi",
+      "label_en": "Multi-turn Pi+MCP (bfcl-pi)",
+      "label_sv": "Flerstegs Pi+MCP (bfcl-pi)",
+      "n": 25,
+      "stock": 7,
+      "v4": 11,
+      "v5": 11,
+      "vs_stock": {
+        "n": 25,
+        "cand": 11,
+        "ref": 7,
+        "cand_pct": 44.0,
+        "ref_pct": 28.0,
+        "wins": 4,
+        "losses": 0,
+        "delta_pp": 16.0,
+        "ci_lo_pp": 4.0,
+        "ci_hi_pp": 32.0,
+        "p_exact": 0.125,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 25,
+        "cand": 11,
+        "ref": 11,
+        "cand_pct": 44.0,
+        "ref_pct": 44.0,
+        "wins": 2,
+        "losses": 2,
+        "delta_pp": 0.0,
+        "ci_lo_pp": -16.0,
+        "ci_hi_pp": 16.0,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "tool_controls",
+      "label_en": "Tool Controls (dev)",
+      "label_sv": "Verktygskontroller (dev)",
+      "n": 48,
+      "stock": 35,
+      "v4": 48,
+      "v5": 44,
+      "vs_stock": {
+        "n": 48,
+        "cand": 44,
+        "ref": 35,
+        "cand_pct": 91.67,
+        "ref_pct": 72.92,
+        "wins": 9,
+        "losses": 0,
+        "delta_pp": 18.75,
+        "ci_lo_pp": 8.33,
+        "ci_hi_pp": 29.17,
+        "p_exact": 0.00390625,
+        "p_holm": 0.0390625
+      },
+      "vs_v4": {
+        "n": 48,
+        "cand": 44,
+        "ref": 48,
+        "cand_pct": 91.67,
+        "ref_pct": 100.0,
+        "wins": 0,
+        "losses": 4,
+        "delta_pp": -8.33,
+        "ci_lo_pp": -16.67,
+        "ci_hi_pp": -2.08,
+        "p_exact": 0.125,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "when2call_s42",
+      "label_en": "When2Call (Thinking Off)",
+      "label_sv": "When2Call (Utan resonemang)",
+      "n": 216,
+      "stock": 145,
+      "v4": 170,
+      "v5": 180,
+      "vs_stock": {
+        "n": 216,
+        "cand": 180,
+        "ref": 145,
+        "cand_pct": 83.33,
+        "ref_pct": 67.13,
+        "wins": 41,
+        "losses": 6,
+        "delta_pp": 16.2,
+        "ci_lo_pp": 10.65,
+        "ci_hi_pp": 22.22,
+        "p_exact": 1.7716986633331544e-07,
+        "p_holm": 2.6575479949997316e-06
+      },
+      "vs_v4": {
+        "n": 216,
+        "cand": 180,
+        "ref": 170,
+        "cand_pct": 83.33,
+        "ref_pct": 78.7,
+        "wins": 15,
+        "losses": 5,
+        "delta_pp": 4.63,
+        "ci_lo_pp": 0.93,
+        "ci_hi_pp": 8.8,
+        "p_exact": 0.04138946533203125,
+        "p_holm": 0.6208419799804688
+      }
+    },
+    {
+      "id": "when2call_s12449",
+      "label_en": "When2Call (Thinking On)",
+      "label_sv": "When2Call (Med resonemang)",
+      "n": 216,
+      "stock": 152,
+      "v4": 189,
+      "v5": 189,
+      "vs_stock": {
+        "n": 216,
+        "cand": 189,
+        "ref": 152,
+        "cand_pct": 87.5,
+        "ref_pct": 70.37,
+        "wins": 46,
+        "losses": 9,
+        "delta_pp": 17.13,
+        "ci_lo_pp": 11.11,
+        "ci_hi_pp": 23.61,
+        "p_exact": 4.336383137015787e-07,
+        "p_holm": 6.0709363918221015e-06
+      },
+      "vs_v4": {
+        "n": 216,
+        "cand": 189,
+        "ref": 189,
+        "cand_pct": 87.5,
+        "ref_pct": 87.5,
+        "wins": 7,
+        "losses": 7,
+        "delta_pp": 0.0,
+        "ci_lo_pp": -3.24,
+        "ci_hi_pp": 3.24,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "when2call_triples_s12449",
+      "label_en": "When2Call Triples (s12449)",
+      "label_sv": "When2Call Tripplar (s12449)",
+      "n": 72,
+      "stock": 29,
+      "v4": 48,
+      "v5": 50,
+      "vs_stock": {
+        "n": 72,
+        "cand": 50,
+        "ref": 29,
+        "cand_pct": 69.44,
+        "ref_pct": 40.28,
+        "wins": 27,
+        "losses": 6,
+        "delta_pp": 29.17,
+        "ci_lo_pp": 15.28,
+        "ci_hi_pp": 43.06,
+        "p_exact": 0.0003240634687244892,
+        "p_holm": 0.0035646981559693813
+      },
+      "vs_v4": {
+        "n": 72,
+        "cand": 50,
+        "ref": 48,
+        "cand_pct": 69.44,
+        "ref_pct": 66.67,
+        "wins": 6,
+        "losses": 4,
+        "delta_pp": 2.78,
+        "ci_lo_pp": -5.56,
+        "ci_hi_pp": 11.11,
+        "p_exact": 0.75390625,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "humaneval_plus",
+      "label_en": "HumanEval+",
+      "label_sv": "HumanEval+",
+      "n": 164,
+      "stock": 144,
+      "v4": 147,
+      "v5": 146,
+      "vs_stock": {
+        "n": 164,
+        "cand": 146,
+        "ref": 144,
+        "cand_pct": 89.02,
+        "ref_pct": 87.8,
+        "wins": 6,
+        "losses": 4,
+        "delta_pp": 1.22,
+        "ci_lo_pp": -2.44,
+        "ci_hi_pp": 4.88,
+        "p_exact": 0.75390625,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 164,
+        "cand": 146,
+        "ref": 147,
+        "cand_pct": 89.02,
+        "ref_pct": 89.63,
+        "wins": 3,
+        "losses": 4,
+        "delta_pp": -0.61,
+        "ci_lo_pp": -3.66,
+        "ci_hi_pp": 2.44,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "mbpp_plus",
+      "label_en": "MBPP+",
+      "label_sv": "MBPP+",
+      "n": 378,
+      "stock": 294,
+      "v4": 294,
+      "v5": 291,
+      "vs_stock": {
+        "n": 378,
+        "cand": 291,
+        "ref": 294,
+        "cand_pct": 76.98,
+        "ref_pct": 77.78,
+        "wins": 11,
+        "losses": 14,
+        "delta_pp": -0.79,
+        "ci_lo_pp": -3.44,
+        "ci_hi_pp": 1.85,
+        "p_exact": 0.6900379657745361,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 378,
+        "cand": 291,
+        "ref": 294,
+        "cand_pct": 76.98,
+        "ref_pct": 77.78,
+        "wins": 5,
+        "losses": 8,
+        "delta_pp": -0.79,
+        "ci_lo_pp": -2.65,
+        "ci_hi_pp": 1.06,
+        "p_exact": 0.5810546875,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "pi20_3seed_clean",
+      "label_en": "Pi20 3-Seed (Clean)",
+      "label_sv": "Pi20 3 slumpfr\u00f6n (Rena)",
+      "n": 60,
+      "stock": 52,
+      "v4": 52,
+      "v5": 53,
+      "vs_stock": {
+        "n": 60,
+        "cand": 53,
+        "ref": 52,
+        "cand_pct": 88.33,
+        "ref_pct": 86.67,
+        "wins": 5,
+        "losses": 4,
+        "delta_pp": 1.67,
+        "ci_lo_pp": -8.33,
+        "ci_hi_pp": 11.67,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 60,
+        "cand": 53,
+        "ref": 52,
+        "cand_pct": 88.33,
+        "ref_pct": 86.67,
+        "wins": 5,
+        "losses": 4,
+        "delta_pp": 1.67,
+        "ci_lo_pp": -8.33,
+        "ci_hi_pp": 11.67,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "pi20_3seed_pass",
+      "label_en": "Pi20 3-Seed (Tests Pass)",
+      "label_sv": "Pi20 3 slumpfr\u00f6n (Tester OK)",
+      "n": 60,
+      "stock": 53,
+      "v4": 53,
+      "v5": 56,
+      "vs_stock": {
+        "n": 60,
+        "cand": 56,
+        "ref": 53,
+        "cand_pct": 93.33,
+        "ref_pct": 88.33,
+        "wins": 6,
+        "losses": 3,
+        "delta_pp": 5.0,
+        "ci_lo_pp": -5.0,
+        "ci_hi_pp": 15.0,
+        "p_exact": 0.5078125,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 60,
+        "cand": 56,
+        "ref": 53,
+        "cand_pct": 93.33,
+        "ref_pct": 88.33,
+        "wins": 5,
+        "losses": 2,
+        "delta_pp": 5.0,
+        "ci_lo_pp": -3.33,
+        "ci_hi_pp": 13.33,
+        "p_exact": 0.453125,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "polyglot_118",
+      "label_en": "Aider Polyglot 118",
+      "label_sv": "Aider Polyglot 118",
+      "n": 118,
+      "stock": 116,
+      "v4": 112,
+      "v5": 114,
+      "vs_stock": {
+        "n": 118,
+        "cand": 114,
+        "ref": 116,
+        "cand_pct": 96.61,
+        "ref_pct": 98.31,
+        "wins": 2,
+        "losses": 4,
+        "delta_pp": -1.69,
+        "ci_lo_pp": -5.93,
+        "ci_hi_pp": 2.54,
+        "p_exact": 0.6875,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 118,
+        "cand": 114,
+        "ref": 112,
+        "cand_pct": 96.61,
+        "ref_pct": 94.92,
+        "wins": 5,
+        "losses": 3,
+        "delta_pp": 1.69,
+        "ci_lo_pp": -2.54,
+        "ci_hi_pp": 6.78,
+        "p_exact": 0.7265625,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "swe20_resolved",
+      "label_en": "SWE-bench Verified 20 (Res)",
+      "label_sv": "SWE-bench Verified 20 (L\u00f6sta)",
+      "n": 20,
+      "stock": 15,
+      "v4": 15,
+      "v5": 14,
+      "vs_stock": {
+        "n": 20,
+        "cand": 14,
+        "ref": 15,
+        "cand_pct": 70.0,
+        "ref_pct": 75.0,
+        "wins": 2,
+        "losses": 3,
+        "delta_pp": -5.0,
+        "ci_lo_pp": -25.0,
+        "ci_hi_pp": 15.0,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 20,
+        "cand": 14,
+        "ref": 15,
+        "cand_pct": 70.0,
+        "ref_pct": 75.0,
+        "wins": 1,
+        "losses": 2,
+        "delta_pp": -5.0,
+        "ci_lo_pp": -20.0,
+        "ci_hi_pp": 10.0,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    {
+      "id": "swe20_clean",
+      "label_en": "SWE-bench Verified 20 (Clean)",
+      "label_sv": "SWE-bench Verified 20 (Rena)",
+      "n": 20,
+      "stock": 13,
+      "v4": 14,
+      "v5": 12,
+      "vs_stock": {
+        "n": 20,
+        "cand": 12,
+        "ref": 13,
+        "cand_pct": 60.0,
+        "ref_pct": 65.0,
+        "wins": 1,
+        "losses": 2,
+        "delta_pp": -5.0,
+        "ci_lo_pp": -20.0,
+        "ci_hi_pp": 10.0,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      "vs_v4": {
+        "n": 20,
+        "cand": 12,
+        "ref": 14,
+        "cand_pct": 60.0,
+        "ref_pct": 70.0,
+        "wins": 0,
+        "losses": 2,
+        "delta_pp": -10.0,
+        "ci_lo_pp": -25.0,
+        "ci_hi_pp": 0.0,
+        "p_exact": 0.5,
+        "p_holm": 1.0
+      }
+    }
+  ],
+  "efficiency": {
+    "pi_sampled_tokens": {
+      "stock": 35216,
+      "v4": 38809,
+      "v5": 30603
+    },
+    "bfcl_pi_tokens": {
+      "stock": 21200,
+      "v4": 39782,
+      "v5": 24500
+    },
+    "bfcl_pi_sec": {
+      "stock": 145.8,
+      "v4": 277.4,
+      "v5": 149.4
+    },
+    "pi20_tokens": {
+      "stock": 180624,
+      "v4": 234469,
+      "v5": 275140
+    },
+    "pi20_sec": {
+      "stock": 1550.9,
+      "v4": 1554.6,
+      "v5": 1862.9
+    },
+    "polyglot_tokens": {
+      "stock": 282030,
+      "v4": 622900,
+      "v5": 411687
+    },
+    "polyglot_sec": {
+      "stock": 2170.6,
+      "v4": 4673.4,
+      "v5": 2834.5
+    },
+    "swe20_tokens": {
+      "stock": 207157,
+      "v4": 220672,
+      "v5": 420282
+    },
+    "swe20_sec": {
+      "stock": 1589.1,
+      "v4": 1716.3,
+      "v5": 2224.1
+    }
+  },
+  "speed": {
+    "stock_mtp3": {
+      "decode_tps": 263.63,
+      "wall": 44.44,
+      "acceptance": 0.7453
+    },
+    "stock_mtp5": {
+      "decode_tps": 298.62,
+      "wall": 41.11,
+      "acceptance": 0.5865
+    },
+    "v4_mtp3": {
+      "decode_tps": 213.5,
+      "wall": 54.08,
+      "acceptance": 0.7523
+    },
+    "v4_mtp5": {
+      "decode_tps": 258.2,
+      "wall": 46.56,
+      "acceptance": 0.6173
+    },
+    "v5_mtp3": {
+      "decode_tps": 234.4,
+      "wall": 52.53,
+      "acceptance": 0.7052
+    },
+    "v5_mtp5": {
+      "decode_tps": 268.0,
+      "wall": 45.53,
+      "acceptance": 0.6047
+    }
+  }
+}

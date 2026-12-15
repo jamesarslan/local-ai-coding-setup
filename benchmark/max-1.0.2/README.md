@@ -1,6 +1,6 @@
 # Reproduce the RTX 5090 Max setup
 
-[40/51 result and evidence](../../results/hard51-max/README.md) · [Frozen protocol](../../results/hard51-max/PROTOCOL.md) · [Machine-readable profile](profile.json) · [Earlier medium setup](../README.md)
+[Interactive study](https://jamesarslan.com/inkling-rtx-5090) · [40/51 result and evidence](../../results/hard51-max/README.md) · [Frozen protocol](../../results/hard51-max/PROTOCOL.md) · [Machine-readable profile](profile.json) · [Earlier medium setup](../README.md)
 
 I ran all 51 SWE-bench Pro V2 HARD tasks with **Blackfrost Inkling-2-Mini-Derisked, DFlash2 and DUNNO 1.0.2 Minimal** on one RTX 5090. There was no additional LoRA. The agent was mini-SWE-agent 2.4.6. Pi and OMP were outside this test.
 
@@ -19,9 +19,11 @@ python3 -I -B results/hard51-max/evidence/verify.py --medium-csv results/hard51/
 
 Use an isolated x86-64 Linux or WSL2 machine with Bash, Git, Python 3.13 with venv, a local Docker Engine, Compose v2 and NVIDIA GPU support. The build targets SM120 with CUDA 13.3.1. The RTX 5090 has 32 GB of VRAM. Allow 28 GiB of host memory for the KV cache in addition to the OS, model loading, two 4 GiB agent sandboxes and a grader. Plan for **at least 300 GB of free disk** across the workspace, Docker storage and build cache. Task images alone occupied roughly 150 GB here. Start with one task if capacity is uncertain.
 
-Keep unrelated credentials and workloads off the benchmark host. Docker access grants control of the host. Use a private Linux filesystem for the workspace. Leave GPU 0 and loopback port 8897 free before starting this server. If you already run the [daily server](../../recipe/README.md), stop it in its own environment first. Never point this run at that server just because its model alias matches.
+Keep unrelated credentials and workloads off the benchmark host. Docker access grants control of the host. Use a private Linux filesystem for the workspace. The runner checks for **more than 55 GiB free on the workspace volume**, even when Docker stores the images elsewhere.
 
-From the repository root, stay in the same shell for the remaining steps.
+**Free GPU 0 and loopback port 8897 first.** Both portable setups advertise `Inkling-2-Mini-Derisked`. The [daily server](../../recipe/README.md#later-sessions) uses the merged Harness Hub shard (`f93e47608f67…`). This run requires the Blackfrost shard (`b1156b5d53dd…`). Close interactive clients and run `python recipe/deploy.py stop` from the repository root in the daily server's environment if it is running. Stop any other model server on that GPU through its own launcher.
+
+From the repository root, use a fresh Bash shell for the remaining steps. Keep the Max workspace and Python environment separate from the daily installation.
 
 ```bash
 set -euo pipefail
@@ -71,28 +73,59 @@ Review the [Blackfrost checkpoint](https://huggingface.co/Blackfrost-AI/Inkling-
 ```bash
 python -I -B max-1.0.2/server.py weights
 python -I -B max-1.0.2/server.py build
+```
+
+**Choose the run size before pulling more images.** For a one-task trial, skip the next block. For all 51 tasks, prepare the remaining images and controls now.
+
+```bash
 python -I -B prepare.py pull 2 51
 python -I -B prepare.py controls 2 51
 ```
 
 The build pins [MiaAI 43aa991](https://github.com/MiaAI-Lab/Inkling-2-Mini-RTX-PRO-6000-TensorFold/tree/43aa991e943862881d1c68549bb3be52c5966210) and uses the release's [TensorFold commit](https://github.com/jschmied/TensorFold/tree/dc2ca8a1785df6ee5c8489ee7cd18e29cf7b4568). The public helper fetches the MiaAI checkout during the build. The recorded run supplied the same patches from a local checkout. After upstream checksum validation, the helper adjusts only the staged copy of CUDA patch 0068 using the [same normalization](../../recipe/deploy.py). MiaAI already sets the row cap to 8192. The correction retains a 4096 default. See [the upstream fix](https://github.com/lotar/dunno-engine/pull/9). Native CPU build, SM120, six build jobs, 81 patches, expected patch label `2a7af968d797`. A rebuilt image can have a different image ID due to CPU and package differences.
 
-## 4. Start and run all 51
+## 4. Start the server and run the selected tasks
 
 Review the remaining controls and keep any unresolved cases in the denominator. The following commands start a separate local Compose project using [the upstream 5090 stack](https://github.com/lotar/dunno-engine/blob/7865a7d5a0988df875aa66b057668babf30d4101/rtx5090/docker-compose.yml). Start creates an owner-only key, verifies model files, waits for health and checks the read-only mounts, authentication and alias. The portable setup binds the proxy to `127.0.0.1:8897`. The recorded Windows run used `127.0.0.1:18977` for isolation. The engine is internal. Keep raw Docker configuration, keys and private logs out of public reports.
 
 ```bash
 python -I -B max-1.0.2/server.py start
+```
+
+The startup check makes no inference request. For **one task**, run `python -I -B run.py 1 1`. This counts as the first attempt for task 01. Inspect `$HARD51_HOME/receipts/tasks/01.json` and [stop the server](#stop-the-max-server) when finished. To continue from that trial in the same workspace, pull the remaining images and run the controls for IDs 2–51 as shown in step 3. With the Max server running, use `python -I -B run.py 2 51`.
+
+For **all 51 tasks from scratch**, use the following commands.
+
+```bash
 python -I -B run.py 1 51
 python -I -B prepare.py report
 ```
 
-For a single-task trial, skip the two commands for IDs 2–51 above and substitute `python -I -B run.py 1 1` for the full range. That uses the first attempt for task 01. When continuing a run, restore the exported variables and activate the existing venv. Keep the same workspace. Use `python -I -B max-1.0.2/server.py check` to verify an existing deployment. Keep interrupted directories and investigate before continuing. Never resample a poor result.
+When continuing a run, restore the exported variables and activate the existing venv. Keep the same workspace. Use `python -I -B max-1.0.2/server.py check` to verify an existing deployment, or `start` after a clean stop. Keep interrupted directories and investigate before continuing. Never resample a poor result. Run `python -I -B prepare.py report` to count the completed tasks. It lists missing tasks under review.
+
+## Stop the Max server
+
+The server can keep running after an interrupted command. If your original shell is still open in `benchmark/`, skip the next block. Otherwise, open Bash at the repository root and restore the original workspace. Substitute your actual path if it differs.
+
+```bash
+# New shell only, from the repository root
+cd benchmark
+export HARD51_PROFILE=max-1.0.2
+export HARD51_HOME="$HOME/hard51-max-102"
+export HARD51_KEY_FILE="$HARD51_HOME/api-key"
+source "$HARD51_HOME/venv/bin/activate"
+```
 
 Record the local image ID and verify effort and seed counts before stopping. Keep the server dedicated to the run. The two counts should equal the recorded completion count for that session, including any interrupted requests that produced responses. Review discrepancies individually. The following prints only the matching settings and their counts. If there are no matches, inspect the logs privately and stop the server with the final command.
 
 ```bash
-docker logs inkling-hard51-max-engine 2>&1 | grep -Eo '(effort|seed)=[[:alnum:]_.]+' | sort | uniq -c
+docker logs inkling-hard51-max-engine 2>&1 | grep -Eo '(effort|seed)=[[:alnum:]_.]+' | sort | uniq -c \
+  || printf '%s\n' 'No counts available. Review the engine logs privately before stopping.'
+```
+
+Once grading and your checks are complete, stop this Compose project before [returning to everyday coding](../../recipe/README.md#later-sessions). The workspace retains the weights and receipts.
+
+```bash
 python -I -B max-1.0.2/server.py stop
 ```
 
