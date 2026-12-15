@@ -1,8 +1,8 @@
 # How I chose a local coding setup
 
-[Current guide](../README.md) · [Server recipe](../recipe/README.md) · [Pi20 data](../results/pi20/README.md) · [HARD-51 Medium](../results/hard51/README.md) · [HARD-51 Max](../results/hard51-max/README.md)
+[Current guide](../README.md) · [Inkling server](../recipe/README.md) · [Qwen4 server](../recipe/qwen4/README.md) · [Pi20 data](../results/pi20/README.md) · [HARD-51 Medium](../results/hard51/README.md) · [HARD-51 Max](../results/hard51-max/README.md)
 
-I started with a practical question. If I point my editor and terminal at a single 5090, which configuration will finish coding jobs reliably? Changing the inference engine, the checkpoint and the agent together makes that question hard to answer. I split the work into six comparisons.
+I started with a practical question. If I point my editor and terminal at a single 5090, which configuration will finish coding jobs reliably? Changing the inference engine, the checkpoint and the agent together makes that question hard to answer. I started with six Inkling comparisons. A separate Qwen4 experiment looked at how the agent chooses a tool.
 
 ## 1. Start with a task the model can actually fail
 
@@ -68,3 +68,13 @@ Windows Update interrupted tasks 38 and 39 before patch capture. I retained the 
 The Max run used 3,467,629 output tokens for graded attempts, 74.2% more than the earlier setup. Aggregate agent time increased by 59.7%. Derisked, the new engine, prompt, command handling, precision settings and timeout also changed. I would use this configuration for difficult repository work and keep medium for short interactive sessions. Isolating the benefit of reasoning effort would require matching the other settings and repeating the comparison across seeds.
 
 [Every task and control](../results/hard51-max/README.md) · [Changes by task](../results/hard51-max/02-task-changes.png) · [First and final grades](../results/hard51-max/tasks.csv)
+
+## 7. Check whether a tool decision changes the outcome
+
+I trained a LoRA for Qwen4-35B-A3B and compared it with the same base weights and my v4 adapter. In the [Pi-Agent v5.0 study](../results/qwen4-pi-v5/README.md), I looked at three different points in an agent session.
+
+* **Choosing an action.** On the same 1,820 BFCL v3 cases, v5.0 got 240 more right than stock Qwen4. On When2Call with reasoning enabled, v4 and v5 scored 189/216 each. Grouping each request with two variants revealed a difference. Across 72 groups, v5 chose all three first actions correctly in 50 groups and v4 did so in 48.
+* **Finishing a task.** Of 60 Pi20 attempts with v5, 56 patches passed the tests and 53 runs also finished normally within the deadline. None of those 60 runs, the 118 Polyglot runs or the 25 multi-turn bfcl-pi runs exceeded 40 tool calls. The loop check covers those 203 runs only.
+* **Time spent.** On Polyglot, v5 finished 30 minutes and 39 seconds sooner than v4. On Pi20 it took about 20% longer. I would measure time to a passing result alongside tokens per second.
+
+The Inkling development sweep and the Qwen4 agent study used different seeds and serving stacks. The 20 SWE-bench Verified issues in the Qwen4 study also differ from the 51 SWE-bench Pro V2 tasks above. For a direct model comparison I would first match the tasks, agent, tools, seeds, time limits and grading rules.

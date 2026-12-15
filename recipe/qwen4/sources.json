@@ -1,0 +1,49 @@
+{
+  "engine": {
+    "build": "b13043",
+    "revision": "6606b17dd38199a6320ea788536ab14007ebe60c"
+  },
+  "base": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "files": [
+      {
+        "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "bytes": 20516282464,
+        "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+      },
+      {
+        "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    ]
+  },
+  "adapter": {
+    "repo": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+    "revision": "7dd76ade63c4ddfab6c46a54b120afe3379ca4bf",
+    "files": [
+      {
+        "path": "Qwen4-35B-A3B-Pi-Agent-v5-LoRA-F16.gguf",
+        "bytes": 27131520,
+        "sha256": "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f"
+      }
+    ]
+  },
+  "desktop": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "files": [
+      {
+        "path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "bytes": 24719106144,
+        "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+      },
+      {
+        "path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    ]
+  }
+}
