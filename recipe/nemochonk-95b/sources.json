@@ -1,0 +1,33 @@
+{
+  "engine": {
+    "build": "1e64a02",
+    "revision": "1e64a02"
+  },
+  "base": {
+    "repo": "AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF",
+    "revision": "2d97c7fa3125be8cd9be881d815518bfcdbe8d71",
+    "files": [
+      {
+        "path": "NemoChonk-Nano-95B-A7B-Preview-Uncensored-MXFP4_MOE/NemoChonk-Nano-95B-A7B-Preview-Uncensored-MXFP4_MOE-00001-of-00002.gguf",
+        "bytes": 31282506496,
+        "sha256": "441b004ff6e5328db1e96e561967085d06043338391ebaa0b91dd22cef79e1ac"
+      },
+      {
+        "path": "NemoChonk-Nano-95B-A7B-Preview-Uncensored-MXFP4_MOE/NemoChonk-Nano-95B-A7B-Preview-Uncensored-MXFP4_MOE-00002-of-00002.gguf",
+        "bytes": 22100037408,
+        "sha256": "57efcb8a617e011dea170b66481a59222ea9c9b9684889189ce4c96bfe5a2185"
+      }
+    ]
+  },
+  "vision": {
+    "repo": "AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF",
+    "revision": "2d97c7fa3125be8cd9be881d815518bfcdbe8d71",
+    "files": [
+      {
+        "path": "mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf",
+        "bytes": 3375478720,
+        "sha256": "89b57b7d5c2a9b0085b7ea87cef42567d34dcf51c0918cce0d7f29bcd18fc4fd"
+      }
+    ]
+  }
+}

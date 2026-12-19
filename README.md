@@ -1,28 +1,27 @@
-# Local coding on one RTX 5090
+# Local coding agents on one RTX 5090
 
-I use a single 32 GB RTX 5090 for two kinds of work. With Inkling, I measured how often an agent could finish a coding task. With Qwen4, I trained a small adapter and checked which tool decisions it changed. This repository includes the settings, launchers and results for both.
+[![Muse-Glimmer leads this 488-item local study](results/rtx5090-2026-study/cover.png)](results/rtx5090-2026-study/README.md)
+
+I tested five model families on the same 32 GB RTX 5090. **Muse-Glimmer 1.5 30B with Pi-Agent v4** is my daily choice. The adapter gained 21 passes and lost three against stock at high effort. Nine gains came from function calling. Pi stayed at 19/20.
+
+[Read the paper](results/rtx5090-2026-study/README.md) · [Interactive results](https://jamesarslan.com/rtx-5090-local-agents) · [Item outcomes](results/rtx5090-2026-study/audit/items.csv) · [Catalog](recipe/catalog.json) · [llms.txt](llms.txt)
 
 ## Choose a recipe
 
-| I want to… | Start here | What I measured |
-| --- | --- | --- |
-| Work on code in Pi or Oh My Pi | [Inkling daily](recipe/README.md) · Harness Hub adapter, DUNNO 1.0.0 | [60/60 clean attempts](results/pi20/README.md) on 20 Pi20 tasks across three seeds |
-| Run my own LoRA with Pi and llama.cpp | [Qwen4 Pi-Agent v5.0](recipe/qwen4/README.md) · 25.87 MiB, rank 8 | [1,617/1,820 correct](results/qwen4-pi-v5/README.md) on BFCL v3, up from 1,377 with stock Qwen4 |
-| Reproduce my hardest repository benchmark | [Inkling Max](benchmark/max-1.0.2/README.md) · Derisked, DUNNO 1.0.2 | [40/51 solved](results/hard51-max/README.md) on SWE-bench Pro V2 HARD-51 |
+| Goal | Start here | Evidence |
+|---|---|---|
+| Daily coding, vision, Pi and OMP | [Muse v4](recipe/muse-glimmer-1.5/README.md) · [LoRA](https://huggingface.co/jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA) | [411/488 at high, +3.69 pp](results/rtx5090-2026-study/paired.csv) |
+| Concurrent work | [Muse swarm](recipe/muse-glimmer-1.5/README.md) | [205.4 aggregate tok/s at high](results/rtx5090-2026-study/audit/speed.json) |
+| M3 Max 48 GB | [Mac setup and SSH](recipe/muse-glimmer-1.5/mac.md) · [Merged GGUF](https://huggingface.co/jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF) | [20/20 short checks](results/rtx5090-2026-study/audit/speed.json) |
+| Tool dispatch with off or low effort | [Sabi v3](recipe/sabi-noema-1.5/README.md) · [LoRA](https://huggingface.co/jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA) | [698/856 repeated attempts](results/rtx5090-2026-study/audit/items.csv) |
+| Hybrid GPU and RAM | [NemoChonk 95B](recipe/nemochonk-95b/README.md) | [391/488 at high](results/rtx5090-2026-study/README.md) |
+| Long-context tools | [Qwen4 Pi-Agent v5](recipe/qwen4/README.md) | [1,617/1,820 BFCL v3](results/qwen4-pi-v5/README.md) |
+| Repository repair | [Inkling Max](benchmark/max-1.0.2/README.md) | [40/51 HARD-51](results/hard51-max/README.md) |
+| Storage trade-offs | [DeepSeek V4.1 Flash](recipe/deepseek-v4.1-flash/README.md) | Separate feasibility review |
 
-The tests use different tasks, clients and budgets. Choose by workflow. Run one server at a time on this GPU. Inkling uses port `8897` and Qwen4 uses `10540`.
+[Earlier experiments](archive/README.md) · [Qwen4 article](https://jamesarslan.com/qwen4-pi-agent) · [Inkling article](https://jamesarslan.com/inkling-rtx-5090)
 
-**Explore the studies**　[Inkling on one RTX 5090](https://jamesarslan.com/inkling-rtx-5090) · [Qwen4 Pi-Agent](https://jamesarslan.com/qwen4-pi-agent) · [Research notes](docs/decisions.md) · [Earlier experiments](archive/README.md)
-
-### Check the records without a GPU
-
-```bash
-git clone https://github.com/jamesarslan/local-ai-coding-setup.git
-cd local-ai-coding-setup
-python -I -B verify.py
-```
-
-The check runs offline with Python 3.11+ and its standard library. It checks the Inkling task identities, grading records and client profiles, then verifies the Qwen4 artifact pins and recomputes 32 paired comparisons from the published counts. It validates the saved evidence. Running a server or generating new patches is a separate step.
+Run `python -I -B verify.py` from this directory to check the records offline.
 
 ## Qwen4 Pi-Agent v5.0 for tool use
 
@@ -113,4 +112,4 @@ Thanks to the Qwen, Unsloth and [llama.cpp](https://github.com/ggml-org/llama.cp
 
 For comparisons, include your model revision, GPU, runtime, effort, limits and all attempted tasks. Please remove credentials, raw conversations and private code from reports.
 
-[James Arslan](https://github.com/jamesarslan) · 15 December 2026
+[James Arslan](https://github.com/jamesarslan) · 19 December 2026

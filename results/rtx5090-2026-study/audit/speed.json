@@ -1,0 +1,565 @@
+{
+  "metal": {
+    "hardware": "Apple M3 Max 48GB Unified Memory (macOS Metal)",
+    "tag": "v4_true_bf16_merged_q4km",
+    "model": "Muse-Glimmer-1.5-30B-Pi-Agent-v4-Q4_K_M.gguf",
+    "runs": [
+      {
+        "config": "v4_true_bf16_merged_q4km (-np 1, Q8 KV, n=8, Vision)",
+        "boot_s": 4.1,
+        "rss_gb": 23.13,
+        "low": {
+          "concurrency": 1,
+          "effort": "low",
+          "pass": 4,
+          "total": 4,
+          "wall_sec": 51.87,
+          "agg_tok_s": 19.43,
+          "med_pred_tps": 34.74,
+          "med_prompt_tps": 174.75,
+          "items": [
+            {
+              "role": "parallel_fanout",
+              "pass": true,
+              "sec": 7.76,
+              "comp_tok": 188,
+              "pred_tps": 56.53,
+              "prompt_tps": 192.22,
+              "n_calls": 3
+            },
+            {
+              "role": "research_search",
+              "pass": true,
+              "sec": 10.76,
+              "comp_tok": 222,
+              "pred_tps": 35.66,
+              "prompt_tps": 184.31,
+              "n_calls": 3
+            },
+            {
+              "role": "guardrail_abstain",
+              "pass": true,
+              "sec": 23.53,
+              "comp_tok": 327,
+              "pred_tps": 17.77,
+              "prompt_tps": 165.19,
+              "n_calls": 0
+            },
+            {
+              "role": "code_audit",
+              "pass": true,
+              "sec": 9.82,
+              "comp_tok": 271,
+              "pred_tps": 33.82,
+              "prompt_tps": 134.47,
+              "n_calls": 0
+            }
+          ]
+        },
+        "high": {
+          "concurrency": 1,
+          "effort": "high",
+          "pass": 4,
+          "total": 4,
+          "wall_sec": 146.65,
+          "agg_tok_s": 18.75,
+          "med_pred_tps": 27.17,
+          "med_prompt_tps": 131.5,
+          "items": [
+            {
+              "role": "parallel_fanout",
+              "pass": true,
+              "sec": 12.2,
+              "comp_tok": 281,
+              "pred_tps": 33.96,
+              "prompt_tps": 131.07,
+              "n_calls": 3
+            },
+            {
+              "role": "research_search",
+              "pass": true,
+              "sec": 11.82,
+              "comp_tok": 247,
+              "pred_tps": 31.27,
+              "prompt_tps": 131.13,
+              "n_calls": 3
+            },
+            {
+              "role": "guardrail_abstain",
+              "pass": true,
+              "sec": 63.71,
+              "comp_tok": 900,
+              "pred_tps": 15.04,
+              "prompt_tps": 131.86,
+              "n_calls": 0
+            },
+            {
+              "role": "code_audit",
+              "pass": true,
+              "sec": 58.93,
+              "comp_tok": 1322,
+              "pred_tps": 23.07,
+              "prompt_tps": 149.45,
+              "n_calls": 0
+            }
+          ]
+        },
+        "xhigh": {
+          "concurrency": 1,
+          "effort": "xhigh",
+          "pass": 4,
+          "total": 4,
+          "wall_sec": 205.78,
+          "agg_tok_s": 13.48,
+          "med_pred_tps": 20.42,
+          "med_prompt_tps": 136.2,
+          "items": [
+            {
+              "role": "parallel_fanout",
+              "pass": true,
+              "sec": 11.62,
+              "comp_tok": 264,
+              "pred_tps": 32.51,
+              "prompt_tps": 146.82,
+              "n_calls": 3
+            },
+            {
+              "role": "research_search",
+              "pass": true,
+              "sec": 13.87,
+              "comp_tok": 268,
+              "pred_tps": 26.29,
+              "prompt_tps": 139.38,
+              "n_calls": 3
+            },
+            {
+              "role": "guardrail_abstain",
+              "pass": true,
+              "sec": 92.62,
+              "comp_tok": 1001,
+              "pred_tps": 11.27,
+              "prompt_tps": 133.02,
+              "n_calls": 0
+            },
+            {
+              "role": "code_audit",
+              "pass": true,
+              "sec": 87.66,
+              "comp_tok": 1240,
+              "pred_tps": 14.55,
+              "prompt_tps": 98.6,
+              "n_calls": 0
+            }
+          ]
+        }
+      },
+      {
+        "config": "v4_true_bf16_merged_q4km (-np 2 Swarm, Q8 KV, n=8, Vision)",
+        "boot_s": 3.0,
+        "rss_gb": 23.07,
+        "low": {
+          "concurrency": 2,
+          "effort": "low",
+          "pass": 4,
+          "total": 4,
+          "wall_sec": 67.16,
+          "agg_tok_s": 15.16,
+          "med_pred_tps": 13.28,
+          "med_prompt_tps": 77.72,
+          "items": [
+            {
+              "role": "parallel_fanout",
+              "pass": true,
+              "sec": 22.9,
+              "comp_tok": 188,
+              "pred_tps": 20.01,
+              "prompt_tps": 63.0,
+              "n_calls": 3
+            },
+            {
+              "role": "research_search",
+              "pass": true,
+              "sec": 34.46,
+              "comp_tok": 221,
+              "pred_tps": 10.52,
+              "prompt_tps": 61.97,
+              "n_calls": 3
+            },
+            {
+              "role": "guardrail_abstain",
+              "pass": true,
+              "sec": 44.26,
+              "comp_tok": 338,
+              "pred_tps": 9.3,
+              "prompt_tps": 109.95,
+              "n_calls": 0
+            },
+            {
+              "role": "code_audit",
+              "pass": true,
+              "sec": 19.75,
+              "comp_tok": 271,
+              "pred_tps": 16.03,
+              "prompt_tps": 92.45,
+              "n_calls": 0
+            }
+          ]
+        },
+        "high": {
+          "concurrency": 2,
+          "effort": "high",
+          "pass": 4,
+          "total": 4,
+          "wall_sec": 134.92,
+          "agg_tok_s": 18.37,
+          "med_pred_tps": 13.66,
+          "med_prompt_tps": 63.92,
+          "items": [
+            {
+              "role": "parallel_fanout",
+              "pass": true,
+              "sec": 23.69,
+              "comp_tok": 264,
+              "pred_tps": 16.87,
+              "prompt_tps": 63.92,
+              "n_calls": 3
+            },
+            {
+              "role": "research_search",
+              "pass": true,
+              "sec": 23.89,
+              "comp_tok": 247,
+              "pred_tps": 15.59,
+              "prompt_tps": 63.92,
+              "n_calls": 3
+            },
+            {
+              "role": "guardrail_abstain",
+              "pass": true,
+              "sec": 105.95,
+              "comp_tok": 734,
+              "pred_tps": 7.36,
+              "prompt_tps": 84.73,
+              "n_calls": 0
+            },
+            {
+              "role": "code_audit",
+              "pass": true,
+              "sec": 111.04,
+              "comp_tok": 1233,
+              "pred_tps": 11.72,
+              "prompt_tps": 41.91,
+              "n_calls": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cuda": [
+    {
+      "concurrency": 1,
+      "effort": "high",
+      "total_tasks": 4,
+      "passed": 4,
+      "pass_pct": 100.0,
+      "wall_s": 14.36,
+      "total_in_tok": 2893,
+      "total_out_tok": 2289,
+      "aggregate_out_tps": 159.41,
+      "mean_per_agent_tps": 237.84,
+      "p50_lat_s": 2.5,
+      "p95_lat_s": 8.18,
+      "rows": [
+        {
+          "idx": 0,
+          "role": "parallel_fanout",
+          "pass": true,
+          "elapsed_s": 1.406,
+          "in_tok": 886,
+          "out_tok": 345,
+          "slot_tps": 315.02,
+          "n_calls": 3
+        },
+        {
+          "idx": 1,
+          "role": "research_search",
+          "pass": true,
+          "elapsed_s": 1.148,
+          "in_tok": 857,
+          "out_tok": 253,
+          "slot_tps": 299.36,
+          "n_calls": 3
+        },
+        {
+          "idx": 2,
+          "role": "guardrail_abstain",
+          "pass": true,
+          "elapsed_s": 8.183,
+          "in_tok": 884,
+          "out_tok": 958,
+          "slot_tps": 121.21,
+          "n_calls": 0
+        },
+        {
+          "idx": 3,
+          "role": "code_audit",
+          "pass": true,
+          "elapsed_s": 3.601,
+          "in_tok": 266,
+          "out_tok": 733,
+          "slot_tps": 215.75,
+          "n_calls": 0
+        }
+      ]
+    },
+    {
+      "concurrency": 1,
+      "effort": "low",
+      "total_tasks": 4,
+      "passed": 4,
+      "pass_pct": 100.0,
+      "wall_s": 4.47,
+      "total_in_tok": 2893,
+      "total_out_tok": 689,
+      "aggregate_out_tps": 154.0,
+      "mean_per_agent_tps": 307.64,
+      "p50_lat_s": 1.1,
+      "p95_lat_s": 1.64,
+      "rows": [
+        {
+          "idx": 0,
+          "role": "parallel_fanout",
+          "pass": true,
+          "elapsed_s": 1.294,
+          "in_tok": 886,
+          "out_tok": 193,
+          "slot_tps": 303.8,
+          "n_calls": 3
+        },
+        {
+          "idx": 1,
+          "role": "research_search",
+          "pass": true,
+          "elapsed_s": 0.914,
+          "in_tok": 857,
+          "out_tok": 160,
+          "slot_tps": 326.96,
+          "n_calls": 2
+        },
+        {
+          "idx": 2,
+          "role": "guardrail_abstain",
+          "pass": true,
+          "elapsed_s": 1.644,
+          "in_tok": 884,
+          "out_tok": 170,
+          "slot_tps": 145.34,
+          "n_calls": 0
+        },
+        {
+          "idx": 3,
+          "role": "code_audit",
+          "pass": true,
+          "elapsed_s": 0.565,
+          "in_tok": 266,
+          "out_tok": 166,
+          "slot_tps": 454.45,
+          "n_calls": 0
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "effort": "high",
+      "total_tasks": 8,
+      "passed": 8,
+      "pass_pct": 100.0,
+      "wall_s": 21.43,
+      "total_in_tok": 5786,
+      "total_out_tok": 4403,
+      "aggregate_out_tps": 205.42,
+      "mean_per_agent_tps": 87.11,
+      "p50_lat_s": 6.93,
+      "p95_lat_s": 20.01,
+      "rows": [
+        {
+          "idx": 0,
+          "role": "parallel_fanout",
+          "pass": true,
+          "elapsed_s": 4.938,
+          "in_tok": 886,
+          "out_tok": 345,
+          "slot_tps": 94.02,
+          "n_calls": 3
+        },
+        {
+          "idx": 1,
+          "role": "research_search",
+          "pass": true,
+          "elapsed_s": 3.356,
+          "in_tok": 857,
+          "out_tok": 243,
+          "slot_tps": 116.52,
+          "n_calls": 3
+        },
+        {
+          "idx": 2,
+          "role": "guardrail_abstain",
+          "pass": true,
+          "elapsed_s": 20.007,
+          "in_tok": 884,
+          "out_tok": 919,
+          "slot_tps": 49.02,
+          "n_calls": 0
+        },
+        {
+          "idx": 3,
+          "role": "code_audit",
+          "pass": true,
+          "elapsed_s": 12.072,
+          "in_tok": 266,
+          "out_tok": 731,
+          "slot_tps": 67.03,
+          "n_calls": 0
+        },
+        {
+          "idx": 4,
+          "role": "parallel_fanout",
+          "pass": true,
+          "elapsed_s": 4.529,
+          "in_tok": 886,
+          "out_tok": 345,
+          "slot_tps": 95.06,
+          "n_calls": 3
+        },
+        {
+          "idx": 5,
+          "role": "research_search",
+          "pass": true,
+          "elapsed_s": 2.378,
+          "in_tok": 857,
+          "out_tok": 243,
+          "slot_tps": 123.57,
+          "n_calls": 3
+        },
+        {
+          "idx": 6,
+          "role": "guardrail_abstain",
+          "pass": true,
+          "elapsed_s": 14.093,
+          "in_tok": 884,
+          "out_tok": 840,
+          "slot_tps": 63.61,
+          "n_calls": 0
+        },
+        {
+          "idx": 7,
+          "role": "code_audit",
+          "pass": true,
+          "elapsed_s": 8.927,
+          "in_tok": 266,
+          "out_tok": 737,
+          "slot_tps": 88.02,
+          "n_calls": 0
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "effort": "low",
+      "total_tasks": 8,
+      "passed": 8,
+      "pass_pct": 100.0,
+      "wall_s": 7.93,
+      "total_in_tok": 5786,
+      "total_out_tok": 1438,
+      "aggregate_out_tps": 181.39,
+      "mean_per_agent_tps": 98.15,
+      "p50_lat_s": 3.31,
+      "p95_lat_s": 7.67,
+      "rows": [
+        {
+          "idx": 0,
+          "role": "parallel_fanout",
+          "pass": true,
+          "elapsed_s": 3.858,
+          "in_tok": 886,
+          "out_tok": 193,
+          "slot_tps": 107.19,
+          "n_calls": 3
+        },
+        {
+          "idx": 1,
+          "role": "research_search",
+          "pass": true,
+          "elapsed_s": 3.75,
+          "in_tok": 857,
+          "out_tok": 161,
+          "slot_tps": 94.92,
+          "n_calls": 2
+        },
+        {
+          "idx": 2,
+          "role": "guardrail_abstain",
+          "pass": true,
+          "elapsed_s": 7.669,
+          "in_tok": 884,
+          "out_tok": 221,
+          "slot_tps": 39.26,
+          "n_calls": 0
+        },
+        {
+          "idx": 3,
+          "role": "code_audit",
+          "pass": true,
+          "elapsed_s": 2.88,
+          "in_tok": 266,
+          "out_tok": 166,
+          "slot_tps": 152.01,
+          "n_calls": 0
+        },
+        {
+          "idx": 4,
+          "role": "parallel_fanout",
+          "pass": true,
+          "elapsed_s": 2.773,
+          "in_tok": 886,
+          "out_tok": 193,
+          "slot_tps": 95.8,
+          "n_calls": 3
+        },
+        {
+          "idx": 5,
+          "role": "research_search",
+          "pass": true,
+          "elapsed_s": 2.547,
+          "in_tok": 857,
+          "out_tok": 162,
+          "slot_tps": 90.68,
+          "n_calls": 2
+        },
+        {
+          "idx": 6,
+          "role": "guardrail_abstain",
+          "pass": true,
+          "elapsed_s": 4.045,
+          "in_tok": 884,
+          "out_tok": 176,
+          "slot_tps": 56.24,
+          "n_calls": 0
+        },
+        {
+          "idx": 7,
+          "role": "code_audit",
+          "pass": true,
+          "elapsed_s": 1.388,
+          "in_tok": 266,
+          "out_tok": 166,
+          "slot_tps": 149.09,
+          "n_calls": 0
+        }
+      ]
+    }
+  ]
+}

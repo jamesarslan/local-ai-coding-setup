@@ -1,0 +1,9 @@
+# Local coding agents by James Arslan
+
+Read [the study](https://jamesarslan.com/rtx-5090-local-agents) and [catalog](recipe/catalog.json) before selecting a setup. Results describe local subsets with repeated items across effort levels. Keep the HARD-51 and larger BFCL campaigns separate.
+
+- [Daily RTX 5090](recipe/muse-glimmer-1.5/README.md) with [v4 adapter](https://huggingface.co/jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA). High 411/488 versus 393/488 stock, Holm p=0.00333.
+- [Mac M3 Max](recipe/muse-glimmer-1.5/mac.md) with [merged GGUF](https://huggingface.co/jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF). 20 workflow checks.
+- [Sabi v3](recipe/sabi-noema-1.5/README.md) with [GGUF LoRA](https://huggingface.co/jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA). 698/856 repeated off and low.
+- [Paired study](results/rtx5090-2026-study/README.md), [CSV](results/rtx5090-2026-study/paired.csv), [items](results/rtx5090-2026-study/audit/items.csv) and [speed](results/rtx5090-2026-study/audit/speed.json).
+- [Qwen4](recipe/qwen4/README.md), [Inkling HARD-51](results/hard51-max/README.md), [NemoChonk](recipe/nemochonk-95b/README.md) and [DeepSeek audit](recipe/deepseek-v4.1-flash/README.md).

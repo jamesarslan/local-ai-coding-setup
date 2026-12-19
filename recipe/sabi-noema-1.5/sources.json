@@ -1,0 +1,50 @@
+{
+  "engine": {
+    "build": "1e64a02",
+    "revision": "1e64a02"
+  },
+  "base": {
+    "repo": "sabicap/sabi-noema-1.5-GGUF",
+    "revision": "87a26989f9ece8fe9fbecc7ebd5d74d12e40f6d0",
+    "files": [
+      {
+        "path": "sabi-noema-1.5-Q4_K_M.gguf",
+        "bytes": 16595515648,
+        "sha256": "fb1e6e524689e2fce023fcd0b2d44c5158059afd8bba42efad564414035fdaa8"
+      }
+    ]
+  },
+  "q8": {
+    "repo": "sabicap/sabi-noema-1.5-GGUF",
+    "revision": "87a26989f9ece8fe9fbecc7ebd5d74d12e40f6d0",
+    "files": [
+      {
+        "path": "sabi-noema-1.5-Q8_0.gguf",
+        "bytes": 28643879168,
+        "sha256": "558f085516fc26b1b9d7a629c49e2c3bd2b257a22a0e6ffd70d064731b8cc351"
+      }
+    ]
+  },
+  "vision": {
+    "repo": "sabicap/sabi-noema-1.5-GGUF",
+    "revision": "87a26989f9ece8fe9fbecc7ebd5d74d12e40f6d0",
+    "files": [
+      {
+        "path": "mmproj-sabi-noema-1.5-F16.gguf",
+        "bytes": 927606816,
+        "sha256": "3f362852dc99d0e09d1078a2495d55105d05eb25133d71a779e2d7d0f5e18794"
+      }
+    ]
+  },
+  "adapter": {
+    "repo": "jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA",
+    "revision": "2f175d8b36b32a94f5ae1bd541aaf75cd6a852c5",
+    "files": [
+      {
+        "path": "sabi-noema-1.5-pi-agent-v3-3seed-consensus-r16.gguf",
+        "bytes": 233524224,
+        "sha256": "7a800b831580c86ec697f7826d9645487ba736cbd4a470ce7ba8ac2b66ddc27f"
+      }
+    ]
+  }
+}

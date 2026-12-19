@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-19",
+  "author": "James Arslan",
+  "repo": "https://github.com/jamesarslan/local-ai-coding-setup",
+  "study_url": "https://jamesarslan.com/rtx-5090-local-agents",
+  "selection_rules": {
+    "rtx5090_32gb_daily_all_rounder": "rtx5090_muse_v4_daily",
+    "rtx5090_32gb_long_auto_compacted_xhigh": "rtx5090_muse_v4_single_xhigh",
+    "rtx5090_32gb_parallel_subagent_swarm": "rtx5090_muse_v4_swarm_4x",
+    "apple_m3max_48gb_metal": "macbook_m3max_48gb_muse_v4_merged",
+    "rtx5090_32gb_64gb_ram_uncensored_95b": "rtx5090_nemochonk_95b",
+    "rtx5090_32gb_256k_bfcl_moe": "rtx5090_qwen4_v5",
+    "rtx5090_32gb_low_effort_dense_27b": "rtx5090_sabi_v3",
+    "rtx5090_32gb_swebench_hard51_repo": "rtx5090_inkling_hard51"
+  },
+  "recipes": [
+    {
+      "id": "rtx5090_muse_v4_daily",
+      "name": "Meta Muse-Glimmer-1.5-30B + Pi-Agent v4 (Daily RTX 5090)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 21.5,
+        "ram_gib": 16,
+        "disk_gb": 20
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "min_commit": "e922afc",
+        "speculation": "draft-dflash2 (n_max=16)",
+        "kv_cache": "q8_0"
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10549,
+        "model_id": "muse-glimmer-1.5-30b",
+        "slots": 1,
+        "context_tokens": 131072
+      },
+      "artifacts": {
+        "base": {
+          "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+          "file": "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+          "bytes": 15686273120,
+          "sha256": "638bff03d01a73b9a6efb869f8044e629f42664e947d1fc41956cdc192d584fa",
+          "revision": "2f2d818a542e31d00203291df69713c8fbbf11bf"
+        },
+        "dflash": {
+          "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+          "file": "dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+          "bytes": 1883987232,
+          "sha256": "06617fd223cfaaa9ced6eb06d926a63e28b91f3ddfe9601de39933203f0e4be9",
+          "revision": "2f2d818a542e31d00203291df69713c8fbbf11bf"
+        },
+        "vision": {
+          "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+          "file": "mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "bytes": 2055298080,
+          "sha256": "c4710bf65bd1434e801932207a8912944b0b00153c748949fd76b266f7e5eb48",
+          "revision": "2f2d818a542e31d00203291df69713c8fbbf11bf"
+        },
+        "adapter": {
+          "repo": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA",
+          "file": "Muse-Glimmer-1.5-30B-Pi-Agent-v4-LoRA-F16.gguf",
+          "bytes": 209641216,
+          "sha256": "1109b508980368a7e99dc151e8eac598859fce09084820568f0ecde184e249ca",
+          "revision": "9cf3863469e232377fd18d293cf1e4f2b4362446"
+        }
+      },
+      "launcher": "python -I -B recipe/muse-glimmer-1.5/serve.py start --preset daily",
+      "verified_metrics": {
+        "local_8suite_high_488": {
+          "passed": 411,
+          "total": 488,
+          "pct": 84.22,
+          "delta_vs_stock_pp": 3.69,
+          "wins_losses": [
+            21,
+            3
+          ],
+          "p_mcnemar": 0.0002772,
+          "p_holm": 0.003326,
+          "malformed": 0
+        },
+        "local_7suite_low_428": {
+          "passed": 359,
+          "total": 428,
+          "pct": 83.88,
+          "delta_vs_stock_pp": 3.5,
+          "wins_losses": [
+            19,
+            4
+          ],
+          "p_mcnemar": 0.002599,
+          "p_holm": 0.02859,
+          "malformed": 0
+        },
+        "combined_916": {
+          "passed": 770,
+          "total": 916,
+          "pct": 84.06,
+          "delta_vs_stock_pp": 3.6,
+          "wins_losses": [
+            40,
+            7
+          ]
+        },
+        "highlights_high": {
+          "bfcl_v3_pct": 87.8,
+          "gpqa_diamond_pct": 85.0,
+          "ifeval_pct": 88.3,
+          "math500_pct": 92.5,
+          "gsm8k_pct": 98.3,
+          "pi110_pct": 95.0,
+          "when2call_pct": 65.7
+        },
+        "decode_tps_low": 307.6,
+        "decode_tps_high": 237.8
+      },
+      "pi_settings_notes": "Set compaction.reserveTokens >= maxTokens (16384 daily, 32768 xhigh) to avoid post-compaction max_tokens clamping."
+    },
+    {
+      "id": "rtx5090_muse_v4_single_xhigh",
+      "name": "Meta Muse-Glimmer-1.5-30B + Pi-Agent v4 (Strict Single-Channel xhigh + Auto-Compaction)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 21.5,
+        "ram_gib": 16,
+        "disk_gb": 20
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "min_commit": "e922afc",
+        "speculation": "draft-dflash2 (n_max=16)",
+        "kv_cache": "q8_0"
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10549,
+        "model_id": "muse-glimmer-1.5-30b",
+        "slots": 1,
+        "context_tokens": 131072,
+        "max_tokens": 32768
+      },
+      "launcher": "python -I -B recipe/muse-glimmer-1.5/serve.py start --preset xhigh",
+      "pi_compaction": {
+        "enabled": true,
+        "reserveTokens": 32768,
+        "keepRecentTokens": 20000
+      },
+      "verified_metrics": {
+        "live_pi_auto_compaction_v4": {
+          "status": "ALL_PASS",
+          "wall_s": 110.9,
+          "compactions": 3,
+          "tool_calls": 25,
+          "input_cache_tok": 216908,
+          "malformed": 0,
+          "pytest": "5/5",
+          "vram_mib": 21915
+        },
+        "live_pi_auto_compaction_v3": {
+          "status": "ALL_PASS",
+          "wall_s": 55.7,
+          "compactions": 2,
+          "tool_calls": 20,
+          "malformed": 0,
+          "pytest": "5/5"
+        },
+        "v4_np1_24k_xhigh_488": {
+          "passed": 406,
+          "total": 488,
+          "pct": 83.2,
+          "gpqa_diamond_pct": 88.3,
+          "bfcl_pct": 85.6,
+          "when2call_cannot_answer_pct": 66.7,
+          "sustained_tps": 187.9,
+          "malformed": 0
+        },
+        "v3_np1_24k_xhigh_488": {
+          "passed": 411,
+          "total": 488,
+          "pct": 84.22,
+          "gpqa_diamond_pct": 88.3,
+          "sustained_tps": 188.9
+        }
+      }
+    },
+    {
+      "id": "rtx5090_muse_v4_swarm_4x",
+      "name": "Meta Muse-Glimmer-1.5-30B + Pi-Agent v4 (4-Worker Parallel Sub-Agent Swarm)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 21.8,
+        "ram_gib": 16,
+        "disk_gb": 20
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "min_commit": "e922afc",
+        "speculation": "draft-dflash2 (n_max=16)",
+        "kv_cache": "q8_0"
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10549,
+        "model_id": "muse-glimmer-1.5-30b",
+        "slots": 4,
+        "context_tokens": 131072,
+        "context_per_worker": 32768
+      },
+      "launcher": "python -I -B recipe/muse-glimmer-1.5/serve.py start --preset swarm",
+      "verified_metrics": {
+        "swarm_4x_low": {
+          "passed": 8,
+          "total": 8,
+          "aggregate_tps": 181.39,
+          "mean_per_worker_tps": 98.15,
+          "p50_s": 3.31
+        },
+        "swarm_4x_high": {
+          "passed": 8,
+          "total": 8,
+          "aggregate_tps": 205.42,
+          "mean_per_worker_tps": 87.11,
+          "p50_s": 6.93
+        }
+      }
+    },
+    {
+      "id": "macbook_m3max_48gb_muse_v4_merged",
+      "name": "Meta Muse-Glimmer-1.5-30B Pi-Agent v4 Standalone Merged Q4_K_M (Apple M3 Max 48 GB Metal)",
+      "hardware_min": {
+        "gpu": "Apple M3 Max (Metal)",
+        "unified_ram_gb": 48,
+        "rss_gib": 23.13,
+        "disk_gb": 24
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "min_commit": "075e6c7",
+        "speculation": "draft-dflash (n_max=8)",
+        "kv_cache": "q8_0"
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 8081,
+        "model_id": "muse-glimmer",
+        "slots": 1,
+        "context_tokens": 131072
+      },
+      "artifacts": {
+        "merged_q4km": {
+          "file": "Muse-Glimmer-1.5-30B-Pi-Agent-v4-Q4_K_M.gguf",
+          "method": "FP32 update to BF16 weights, 416 modules, then Q4_K_M",
+          "bytes": 16935315776,
+          "sha256": "16938051fb3779dfae5ed8a3a330fd4e34d49a73714285c2442e2d9746a7546f",
+          "repo": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF",
+          "revision": "f73671a5963e236a85e930ab0f79c266b904a475"
+        }
+      },
+      "why_merged_on_metal": "Load without applying the LoRA at runtime. Separate workflow probes only.",
+      "harnesses_verified": [
+        "OMP 19.8.4 (omp --preset muse-local)",
+        "Pi 1.10.0 (pi --provider llama-muse --model muse-glimmer --thinking xhigh)"
+      ],
+      "verified_metrics": {
+        "checks": "20/20",
+        "median_decode_tps_np1": {
+          "low": 34.74,
+          "high": 27.17,
+          "xhigh": 20.42
+        },
+        "aggregate_tps_np2": {
+          "low": 15.16,
+          "high": 18.37
+        }
+      },
+      "launcher": "bash recipe/muse-glimmer-1.5/mac.sh",
+      "recipe": "recipe/muse-glimmer-1.5/mac.md"
+    },
+    {
+      "id": "rtx5090_nemochonk_95b",
+      "name": "NemoChonk-Nano-95B-A7B Uncensored (MXFP4_MOE Hybrid Offload)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 30.6,
+        "ram_gib": 64,
+        "disk_gb": 54
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10548,
+        "context_tokens": 131072
+      },
+      "launcher": "python -I -B recipe/nemochonk-95b/serve.py start",
+      "verified_metrics": {
+        "local_8suite_high_488": {
+          "passed": 391,
+          "total": 488,
+          "pct": 80.12
+        },
+        "decode_tps_high": 73.0
+      }
+    },
+    {
+      "id": "rtx5090_qwen4_v5",
+      "name": "Qwen4-35B-A3B + Pi-Agent v5.0 (256K MoE Tool Specialist)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 26.0,
+        "ram_gib": 32,
+        "disk_gb": 22
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10540,
+        "context_tokens": 262144
+      },
+      "launcher": "python -I -B recipe/qwen4/serve.py start",
+      "verified_metrics": {
+        "local_8suite_high_488": {
+          "passed": 391,
+          "total": 488,
+          "pct": 80.12
+        },
+        "bfcl_v3_1820": {
+          "passed": 1617,
+          "total": 1820,
+          "pct": 88.85
+        },
+        "decode_tps": 268.0
+      }
+    },
+    {
+      "id": "rtx5090_sabi_v3",
+      "name": "Sabi-Noema-1.5-27B + Pi-Agent v3/v2 (Dense LoopRes R=2)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 17.0,
+        "ram_gib": 16,
+        "disk_gb": 18
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10545,
+        "context_tokens": 131072
+      },
+      "launcher": "python -I -B recipe/sabi-noema-1.5/serve.py start",
+      "verified_metrics": {
+        "local_off_low_856": {
+          "passed": 698,
+          "total": 856,
+          "pct": 81.54
+        },
+        "local_8suite_high_488_v2": {
+          "passed": 388,
+          "total": 488,
+          "pct": 79.51
+        },
+        "decode_tps": 45.0,
+        "local_8suite_high_488_v3": {
+          "passed": 387,
+          "total": 488,
+          "pct": 79.3
+        }
+      }
+    },
+    {
+      "id": "rtx5090_inkling_hard51",
+      "name": "Inkling-2-Mini-Derisked (DUNNO 1.0.2 Max / SWE-bench Pro V2 HARD-51)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 31.0,
+        "ram_gib": 64,
+        "disk_gb": 100
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 8897,
+        "context_tokens": 262144
+      },
+      "launcher": "python -I -B recipe/deploy.py start",
+      "verified_metrics": {
+        "swebench_pro_v2_hard51": {
+          "solved": 40,
+          "total": 51,
+          "pct": 78.43
+        },
+        "pi20_3seed": {
+          "clean": 60,
+          "total": 60
+        },
+        "local_8suite_high_488": {
+          "passed": 367,
+          "total": 488,
+          "pct": 75.2
+        },
+        "decode_tps": 210.0
+      }
+    }
+  ],
+  "evidence": "results/rtx5090-2026-study/audit/items.csv"
+}
