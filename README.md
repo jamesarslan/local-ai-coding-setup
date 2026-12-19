@@ -107,7 +107,7 @@ Those are 20 familiar tasks measured three times. I used them to choose a daily 
 
 ## Reuse and attribution
 
-This repository contains my [MIT-licensed code and notes](LICENSE), client setup, evaluation tools and measured results. Model weights, benchmark source, container images and third-party software come from their publishers and retain their own terms. Check the pinned revisions and hashes for [Inkling](recipe/sources.json) and [Qwen4](recipe/qwen4/sources.json). The [Qwen4 Pi-Agent adapter](https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA/tree/v5.0) is distributed separately under Apache 2.0.
+This repository contains my [MITNC-1.0-licensed code and notes](LICENSE), client setup, evaluation tools and measured results. Model weights, benchmark source, container images and third-party software come from their publishers and retain their own terms. Check the pinned revisions and hashes for [Inkling](recipe/sources.json) and [Qwen4](recipe/qwen4/sources.json). The [Qwen4 Pi-Agent adapter](https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA/tree/v5.0) is distributed separately under Apache 2.0.
 
 Thanks to the Qwen, Unsloth and [llama.cpp](https://github.com/ggml-org/llama.cpp) teams, Thinking Machines, Harness Hub, Inco, [Mladen Lotar and DUNNO contributors](https://github.com/lotar/dunno-engine), the [Pi](https://github.com/earendil-works/pi), [OMP](https://github.com/can1357/oh-my-pi) and [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) teams, and [Scale](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard) for the public task set and reference results.
 
