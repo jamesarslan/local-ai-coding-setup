@@ -1,0 +1,572 @@
+{
+ "date": "2026-12-23",
+ "hardware": "One Radeon RX 9070 XT, 16 GB, Linux",
+ "method": "One or two simulated coding agents, each with a cold prompt and then short tool-call steps on the cached session. One line is one run.",
+ "runs": [
+  {
+   "setup": "old: UD-Q2+LoRA d15 ub512",
+   "agents": 1,
+   "output_tokens": 2538,
+   "seconds": 116.3,
+   "sessions": [
+    {
+     "context_tokens": 7011,
+     "reads_tok_s": 996,
+     "writes_tok_s": 67.0
+    },
+    {
+     "context_tokens": 19472,
+     "reads_tok_s": 1065,
+     "writes_tok_s": 39.8
+    },
+    {
+     "context_tokens": 41978,
+     "reads_tok_s": 1022,
+     "writes_tok_s": 56.6
+    }
+   ]
+  },
+  {
+   "setup": "old engine, UD-Q2 + LoRA, draft 15, ub 512",
+   "agents": 1,
+   "output_tokens": 10609,
+   "seconds": 333.3,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1012,
+     "writes_tok_s": 49.3
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1049,
+     "writes_tok_s": 44.4
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1010,
+     "writes_tok_s": 42.5
+    }
+   ]
+  },
+  {
+   "setup": "new engine, UD-Q2 + LoRA, draft 15, ub 512",
+   "agents": 1,
+   "output_tokens": 10759,
+   "seconds": 345.8,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1008,
+     "writes_tok_s": 43.1
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1048,
+     "writes_tok_s": 49.3
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1011,
+     "writes_tok_s": 38.2
+    }
+   ]
+  },
+  {
+   "setup": "new engine, UD-Q2 + LoRA, draft 7, ub 512",
+   "agents": 1,
+   "output_tokens": 4629,
+   "seconds": 192.3,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1000,
+     "writes_tok_s": 46.7
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1033,
+     "writes_tok_s": 48.0
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1012,
+     "writes_tok_s": 44.6
+    }
+   ]
+  },
+  {
+   "setup": "new engine, UD-Q2 no LoRA, draft 7, ub 512",
+   "agents": 1,
+   "output_tokens": 4389,
+   "seconds": 182.8,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1120,
+     "writes_tok_s": 42.0
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1155,
+     "writes_tok_s": 43.8
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1119,
+     "writes_tok_s": 47.3
+    }
+   ]
+  },
+  {
+   "setup": "new engine, GSQ IQ3_XXS no LoRA, draft 7, ub 512",
+   "agents": 1,
+   "output_tokens": 4483,
+   "seconds": 182.8,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 984,
+     "writes_tok_s": 42.8
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1110,
+     "writes_tok_s": 46.0
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1126,
+     "writes_tok_s": 46.8
+    }
+   ]
+  },
+  {
+   "setup": "new engine, GSQ IQ3_XXS + LoRA, draft 7, ub 512",
+   "agents": 1,
+   "output_tokens": 6148,
+   "seconds": 220.7,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1033,
+     "writes_tok_s": 47.5
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1057,
+     "writes_tok_s": 44.2
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1018,
+     "writes_tok_s": 54.3
+    }
+   ]
+  },
+  {
+   "setup": "new engine, GSQ IQ3_XXS no LoRA, draft 4, ub 512",
+   "agents": 1,
+   "output_tokens": 3948,
+   "seconds": 148.6,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1111,
+     "writes_tok_s": 63.2
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1139,
+     "writes_tok_s": 57.8
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1125,
+     "writes_tok_s": 65.6
+    }
+   ]
+  },
+  {
+   "setup": "new engine, GSQ IQ3_XXS no LoRA, draft 15, ub 512",
+   "agents": 1,
+   "output_tokens": 6143,
+   "seconds": 204.4,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1109,
+     "writes_tok_s": 49.2
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1132,
+     "writes_tok_s": 54.4
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1125,
+     "writes_tok_s": 49.5
+    }
+   ]
+  },
+  {
+   "setup": "new engine, GSQ IQ3_XXS + LoRA, draft 15, ub 512",
+   "agents": 1,
+   "output_tokens": 4200,
+   "seconds": 178.7,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1015,
+     "writes_tok_s": 50.9
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1045,
+     "writes_tok_s": 51.3
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1019,
+     "writes_tok_s": 41.4
+    }
+   ]
+  },
+  {
+   "setup": "ROCm, GSQ IQ3_XXS no LoRA, draft 4, ub 512",
+   "agents": 1,
+   "output_tokens": 4827,
+   "seconds": 172.3,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1250,
+     "writes_tok_s": 52.3
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1251,
+     "writes_tok_s": 50.2
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1197,
+     "writes_tok_s": 47.7
+    }
+   ]
+  },
+  {
+   "setup": "Vulkan no codegen, GSQ IQ3_XXS no LoRA, draft 4",
+   "agents": 1,
+   "output_tokens": 3388,
+   "seconds": 136.4,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1213,
+     "writes_tok_s": 67.8
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1174,
+     "writes_tok_s": 60.9
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1129,
+     "writes_tok_s": 59.0
+    }
+   ]
+  },
+  {
+   "setup": "ROCm, GSQ IQ3_XXS no LoRA, draft 15, ub 512",
+   "agents": 1,
+   "output_tokens": 4570,
+   "seconds": 154.0,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1290,
+     "writes_tok_s": 53.7
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1254,
+     "writes_tok_s": 58.7
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1199,
+     "writes_tok_s": 62.6
+    }
+   ]
+  },
+  {
+   "setup": "Vulkan, Qwen4 IQ3_XXS, no draft",
+   "agents": 1,
+   "output_tokens": 7562,
+   "seconds": 95.8,
+   "sessions": [
+    {
+     "context_tokens": 9187,
+     "reads_tok_s": 2046,
+     "writes_tok_s": 137.3
+    },
+    {
+     "context_tokens": 29156,
+     "reads_tok_s": 2957,
+     "writes_tok_s": 139.9
+    },
+    {
+     "context_tokens": 51861,
+     "reads_tok_s": 2894,
+     "writes_tok_s": 137.4
+    }
+   ]
+  },
+  {
+   "setup": "Vulkan, Qwen4 IQ3_XXS, draft 2",
+   "agents": 1,
+   "output_tokens": 6672,
+   "seconds": 212.9,
+   "sessions": [
+    {
+     "context_tokens": 9187,
+     "reads_tok_s": 700,
+     "writes_tok_s": 101.7
+    },
+    {
+     "context_tokens": 29156,
+     "reads_tok_s": 721,
+     "writes_tok_s": 105.9
+    },
+    {
+     "context_tokens": 51861,
+     "reads_tok_s": 703,
+     "writes_tok_s": 96.7
+    }
+   ]
+  },
+  {
+   "setup": "ROCm, GSQ IQ3_XXS + LoRA, draft 11, ub 512",
+   "agents": 1,
+   "output_tokens": 4959,
+   "seconds": 186.9,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1099,
+     "writes_tok_s": 47.2
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1085,
+     "writes_tok_s": 49.1
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1045,
+     "writes_tok_s": 53.4
+    }
+   ]
+  },
+  {
+   "setup": "Vulkan, GSQ IQ3_XXS + LoRA, 2 places of 131K, draft 4",
+   "agents": 2,
+   "output_tokens": 5999,
+   "seconds": 277.7,
+   "sessions": [
+    {
+     "context_tokens": 9612,
+     "reads_tok_s": 646,
+     "writes_tok_s": 34.4
+    },
+    {
+     "context_tokens": 29609,
+     "reads_tok_s": 650,
+     "writes_tok_s": 26.6
+    },
+    {
+     "context_tokens": 57676,
+     "reads_tok_s": 621,
+     "writes_tok_s": 21.3
+    }
+   ]
+  },
+  {
+   "setup": "Vulkan, GSQ IQ3_XXS + LoRA, 2 places of 131K, draft 7",
+   "agents": 2,
+   "output_tokens": 7066,
+   "seconds": 293.7,
+   "sessions": [
+    {
+     "context_tokens": 9612,
+     "reads_tok_s": 646,
+     "writes_tok_s": 34.3
+    },
+    {
+     "context_tokens": 29609,
+     "reads_tok_s": 647,
+     "writes_tok_s": 24.5
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 620,
+     "writes_tok_s": 21.4
+    }
+   ]
+  },
+  {
+   "setup": "final layout: IQ3_XXS + LoRA, draft 4, 2 places sharing 196K, speech loaded",
+   "agents": 1,
+   "output_tokens": 10151,
+   "seconds": 266.4,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1009,
+     "writes_tok_s": 67.3
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1073,
+     "writes_tok_s": 65.3
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1031,
+     "writes_tok_s": 60.3
+    }
+   ]
+  },
+  {
+   "setup": "final layout: IQ3_XXS + LoRA, draft 3, 2 places sharing 196K, speech loaded",
+   "agents": 1,
+   "output_tokens": 10405,
+   "seconds": 277.6,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1018,
+     "writes_tok_s": 63.0
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1074,
+     "writes_tok_s": 64.5
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1031,
+     "writes_tok_s": 58.0
+    }
+   ]
+  },
+  {
+   "setup": "final layout: IQ3_XXS + LoRA, draft 5, 2 places sharing 196K, speech loaded",
+   "agents": 1,
+   "output_tokens": 11462,
+   "seconds": 297.9,
+   "sessions": [
+    {
+     "context_tokens": 8996,
+     "reads_tok_s": 1012,
+     "writes_tok_s": 62.7
+    },
+    {
+     "context_tokens": 27730,
+     "reads_tok_s": 1069,
+     "writes_tok_s": 66.5
+    },
+    {
+     "context_tokens": 48452,
+     "reads_tok_s": 1030,
+     "writes_tok_s": 54.7
+    }
+   ]
+  },
+  {
+   "setup": "final layout, draft 4, two agents at once, speech loaded",
+   "agents": 2,
+   "output_tokens": 19661,
+   "seconds": 590.2,
+   "sessions": [
+    {
+     "context_tokens": 9612,
+     "reads_tok_s": 685,
+     "writes_tok_s": 41.6
+    },
+    {
+     "context_tokens": 29609,
+     "reads_tok_s": 694,
+     "writes_tok_s": 30.8
+    },
+    {
+     "context_tokens": 57676,
+     "reads_tok_s": 690,
+     "writes_tok_s": 22.6
+    }
+   ]
+  },
+  {
+   "setup": "final layout, draft 4, two agents at once, idle sessions stay on the card",
+   "agents": 2,
+   "output_tokens": 20219,
+   "seconds": 511.3,
+   "sessions": [
+    {
+     "context_tokens": 9612,
+     "reads_tok_s": 685,
+     "writes_tok_s": 35.9
+    },
+    {
+     "context_tokens": 29609,
+     "reads_tok_s": 693,
+     "writes_tok_s": 30.3
+    },
+    {
+     "context_tokens": 57676,
+     "reads_tok_s": 648,
+     "writes_tok_s": 28.1
+    }
+   ]
+  },
+  {
+   "setup": "Qwen4 beside the loaded speech model, experts of 6 layers in normal memory",
+   "agents": 1,
+   "output_tokens": 6438,
+   "seconds": 127.8,
+   "sessions": [
+    {
+     "context_tokens": 9187,
+     "reads_tok_s": 1154,
+     "writes_tok_s": 81.8
+    },
+    {
+     "context_tokens": 30911,
+     "reads_tok_s": 1456,
+     "writes_tok_s": 81.5
+    }
+   ]
+  },
+  {
+   "setup": "Qwen4 beside the loaded speech model, experts of 8 layers in normal memory",
+   "agents": 1,
+   "output_tokens": 7301,
+   "seconds": 147.7,
+   "sessions": [
+    {
+     "context_tokens": 9187,
+     "reads_tok_s": 1097,
+     "writes_tok_s": 75.6
+    },
+    {
+     "context_tokens": 30911,
+     "reads_tok_s": 1171,
+     "writes_tok_s": 75.0
+    }
+   ]
+  }
+ ]
+}
