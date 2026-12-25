@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "author": "James Arslan",
   "repo": "https://github.com/jamesarslan/local-ai-coding-setup",
   "study_url": "https://jamesarslan.com/rtx-5090-local-agents",
@@ -8,7 +8,9 @@
     "rtx5090_32gb_daily_all_rounder": "rtx5090_muse_v4_daily",
     "rtx5090_32gb_long_auto_compacted_xhigh": "rtx5090_muse_v4_single_xhigh",
     "rtx5090_32gb_parallel_subagent_swarm": "rtx5090_muse_v4_swarm_4x",
+    "rtx5090_32gb_eight_agents_at_once": "rtx5090_muse_v4_agents_8x",
     "apple_m3max_48gb_metal": "macbook_m3max_48gb_muse_v4_merged",
+    "rx9070xt_16gb_vulkan": "rx9070xt_16gb_muse_v4_iq3",
     "rtx5090_32gb_64gb_ram_uncensored_95b": "rtx5090_nemochonk_95b",
     "rtx5090_32gb_256k_bfcl_moe": "rtx5090_qwen4_v5",
     "rtx5090_32gb_low_effort_dense_27b": "rtx5090_sabi_v3",
@@ -228,6 +230,128 @@
       }
     },
     {
+      "id": "rtx5090_muse_v4_agents_8x",
+      "name": "Meta Muse-Glimmer-1.5-30B + Pi-Agent v4 (8 Agents at Once, vLLM NVFP4)",
+      "hardware_min": {
+        "gpu": "1x RTX 5090 32 GB",
+        "vram_gib": 29.4,
+        "ram_gib": 16,
+        "disk_gb": 46
+      },
+      "engine": {
+        "name": "vLLM",
+        "version": "0.36.0rc1.dev666",
+        "image": "vllm/vllm-openai:nightly-c389fd6fa035d0f650b1ceb9e653d3a9dcbd1247",
+        "digest": "sha256:d4d8a98813b8d517e2fb826ca58ca73021be93c485b36428db15b956ae691cc3",
+        "speculation": "dflash (num_speculative_tokens=5)",
+        "kv_cache": "nvfp4",
+        "platform_measured": "WSL2"
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 10549,
+        "model_id": "muse-glimmer-1.5-30b",
+        "slots": 8,
+        "context_tokens": 1048576,
+        "context_per_worker": 131072,
+        "max_session_tokens": 262144
+      },
+      "artifacts": {
+        "base": {
+          "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+          "revision": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+          "bytes": 17430112590,
+          "files": "recipe/muse-glimmer-1.5/sources.json (vllm_base)"
+        },
+        "draft": {
+          "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant",
+          "revision": "29586efd3008f8df8f0c6fd573ec283e3cd85e43",
+          "bytes": 1870235477,
+          "files": "recipe/muse-glimmer-1.5/sources.json (vllm_draft)"
+        },
+        "adapter": {
+          "repo": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA",
+          "revision": "9cf3863469e232377fd18d293cf1e4f2b4362446",
+          "bytes": 209711019,
+          "files": "recipe/muse-glimmer-1.5/sources.json (vllm_adapter)"
+        }
+      },
+      "launcher": "python -I -B recipe/muse-glimmer-1.5/serve.py start --preset agents",
+      "verified_metrics": {
+        "measured": "2026-12-23",
+        "per_agent_tps_xhigh_mixed_load": {
+          "4": [
+            122
+          ],
+          "6": [
+            99
+          ],
+          "8": [
+            67,
+            85,
+            87
+          ],
+          "10": [
+            70,
+            69
+          ],
+          "12": [
+            55
+          ],
+          "16": [
+            47
+          ]
+        },
+        "aggregate_tps_xhigh_mixed_load": {
+          "4": [
+            375
+          ],
+          "6": [
+            431
+          ],
+          "8": [
+            474,
+            537,
+            585
+          ],
+          "10": [
+            582,
+            545
+          ],
+          "12": [
+            573
+          ],
+          "16": [
+            644
+          ]
+        },
+        "started_from_recipe_8_agents": {
+          "xhigh": {
+            "per_agent_tps": 86,
+            "aggregate_tps": 507
+          },
+          "medium": {
+            "per_agent_tps": 90,
+            "aggregate_tps": 545
+          }
+        },
+        "single_agent_tps_xhigh": 169,
+        "agentic_34_tasks_medium": {
+          "passed": 313,
+          "total": 340,
+          "pct": 92.06,
+          "runs": 10
+        },
+        "agentic_34_tasks_medium_llama_cpp": {
+          "passed": 95,
+          "total": 102,
+          "pct": 93.14,
+          "runs": 3
+        }
+      },
+      "notes": "Mixed load with new 60K sessions during the run. Not comparable with the swarm_4x figures. The 488-item study was not repeated on vLLM. Use 8 agents, 10 at most."
+    },
+    {
       "id": "macbook_m3max_48gb_muse_v4_merged",
       "name": "Meta Muse-Glimmer-1.5-30B Pi-Agent v4 Standalone Merged Q4_K_M (Apple M3 Max 48 GB Metal)",
       "hardware_min": {
@@ -278,6 +402,68 @@
       },
       "launcher": "bash recipe/muse-glimmer-1.5/mac.sh",
       "recipe": "recipe/muse-glimmer-1.5/mac.md"
+    },
+    {
+      "id": "rx9070xt_16gb_muse_v4_iq3",
+      "name": "Meta Muse-Glimmer-1.5-30B + Pi-Agent v4 GSQ-RCO IQ3_XXS (Radeon RX 9070 XT 16 GB, Vulkan)",
+      "hardware_min": {
+        "gpu": "1x Radeon RX 9070 XT 16 GB",
+        "vram_gib": 13.6,
+        "ram_gib": 16,
+        "disk_gb": 15
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "build": "b13654 Vulkan",
+        "speculation": "draft-dflash2 (n_max=4)",
+        "kv_cache": "q8_0",
+        "platform_measured": "Linux"
+      },
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 8081,
+        "model_id": "muse-glimmer-1.5-30b",
+        "slots": 2,
+        "context_tokens": 196608
+      },
+      "artifacts": {
+        "base": {
+          "repo": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+          "revision": "910b6e20c9764098ef08b708df2e2be98a3c8394",
+          "file": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS.gguf",
+          "bytes": 12627774976,
+          "sha256": "744d7b43e7b256047920671588dc3e6ad6fb23b99f5cc68e512cfc856c620762"
+        },
+        "dflash": {
+          "repo": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+          "revision": "910b6e20c9764098ef08b708df2e2be98a3c8394",
+          "file": "dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf",
+          "bytes": 1883988992,
+          "sha256": "0293c28e24edb27727b0609e0bcf26a19dc1b9b3d19bdf5f34274e08a0be1745"
+        },
+        "adapter": {
+          "repo": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA",
+          "revision": "9cf3863469e232377fd18d293cf1e4f2b4362446",
+          "file": "Muse-Glimmer-1.5-30B-Pi-Agent-v4-LoRA-F16.gguf",
+          "bytes": 209641216,
+          "sha256": "1109b508980368a7e99dc151e8eac598859fce09084820568f0ecde184e249ca"
+        }
+      },
+      "guide": "recipe/muse-glimmer-1.5/amd.md",
+      "verified_metrics": {
+        "measured": "2026-12-23",
+        "one_agent_tps": {
+          "9k": 67,
+          "28k": 65,
+          "48k": 60
+        },
+        "two_agents_tps_each": {
+          "10k": 36,
+          "30k": 30,
+          "58k": 28
+        }
+      },
+      "notes": "One run each. Text only. The 488-item study was not repeated on this file. Keep the card awake, see the guide."
     },
     {
       "id": "rtx5090_nemochonk_95b",
